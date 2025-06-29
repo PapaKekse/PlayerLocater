@@ -1,0 +1,5 @@
+group_already_exists: "Die Gruppe '%group%' existiert bereits."
+group_created: "Die Gruppe '%group%' wurde erfolgreich erstellt."
+error_saving_group: "Es gab ein Fehler beim Abspeichern der Gruppe mit dem Namen %group%."
+group_not_found: "Die Gruppe %group% wurde nicht gefunden"
+reload_succes: "Erfolgreich neugeladen!"
