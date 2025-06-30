@@ -18,6 +18,7 @@ import org.playerlocater.groups.GroupManager;
 import org.playerlocater.groups.InviteManager;
 import org.playerlocater.groups.exceptions.DuplicateGroupException;
 import org.playerlocater.groups.exceptions.GroupNotFoundException;
+import org.playerlocater.language.LanguageManager;
 import org.playerlocater.utils.*;
 import org.playerlocater.utils.Inventorys.MainGUI;
 
@@ -42,6 +43,8 @@ public class Commands implements CommandExecutor {
         GetPositionConfig getPositionConfig = new GetPositionConfig(main);
         Actionbarrequest actionbarrequest = new Actionbarrequest(main);
         Bossbarrequest bossbarrequest = new Bossbarrequest(main);
+
+        LanguageManager languageManager = main.getLanguageManager();
 
         if (sender instanceof Player) {
             Player p = (Player) sender;
@@ -69,7 +72,7 @@ public class Commands implements CommandExecutor {
                         bossbarrequest.removeRequester(p.getUniqueId());
                         if (args.length > 1) {
                             if (Bukkit.getPlayer(args[1]) == null) {
-                                p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + ChatColor.GRAY + "Dieser Spieler ist nicht online!" + ChatColor.RED + ChatColor.BOLD + "\n/position track <player-name>");
+                                p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.track.player_not_online"));
                             } else {
                                 if (!main.bossbar.getBossbarList().contains(Bukkit.getPlayer(args[1]).getUniqueId())) {
                                     main.bossbar.createBossbar(Bukkit.getPlayer(args[1]).getUniqueId());
@@ -91,14 +94,14 @@ public class Commands implements CommandExecutor {
                     }
                     //Save Command
                     else if (args[0].equalsIgnoreCase("save")) {
-                        if (args.length == 1) {
-                            p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + ChatColor.GRAY + "Bitte gebe etwas ein!" + ChatColor.RED + ChatColor.BOLD + "\n/position save <Name der position>");
+                        if (args.length <= 1) {
+                            p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.save.not_enough_arguments"));
                         } else {
                             if (positions.contains("positions." + args[1])) {
-                                p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + ChatColor.GRAY + "Diese Position ist schon abgespeichert. Bitte gebe etwas anderes ein!" + ChatColor.RED + ChatColor.BOLD + "\n/position save <Name der position>");
+                                p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.save.position_already_saved"));
                             } else {
                                 main.positionManager.newPosition(p.getLocation(), p, args[1]);
-                                p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + ChatColor.GRAY + "Die Position " + ChatColor.GREEN.toString() + ChatColor.BOLD + args[1] + ChatColor.GRAY + " wurde erfolgreich abgespeichert.");
+                                p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.save.position_saved").replace("%position-name%", args[1]));
                             }
                         }
                         //Debug Command
@@ -117,24 +120,24 @@ public class Commands implements CommandExecutor {
                     //Settings Command
                     else if (args[0].equalsIgnoreCase("settings")) {
                         if (args.length == 1) {
-                            p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + ChatColor.GRAY + "Bitte gebe etwas ein!" + ChatColor.RED + ChatColor.BOLD + "\n/position settings <actionbar/color/...>");
+                            p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.settings.not_enough_arguments"));
                         } else if (args[1].equalsIgnoreCase("actionbar")) {
                             if (args.length == 2) {
-                                p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + ChatColor.GRAY + "Bitte gebe etwas ein!" + ChatColor.RED + ChatColor.BOLD + "\n/position settings actionbar <true/false>");
+                                p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.settings.actionbar.not_enough_arguments"));
                             } else {
                                 Boolean b = Boolean.valueOf(args[2]);
                                 settings.setActionbarVisibility(p, b);
                             }
                         } else if (args[1].equalsIgnoreCase("color")) {
                             if (args.length <= 2) {
-                                p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + ChatColor.GRAY + "Bitte gebe etwas ein!" + ChatColor.RED + ChatColor.BOLD + "\n/position settings color <color>");
+                                p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.settings.color.not_enough_arguments"));
                             } else {
                                 try {
                                     ChatColor color = ChatColor.valueOf(args[2]);
                                     settings.setColor(p.getUniqueId(), color);
-                                    p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + ChatColor.GRAY + "Du hast erfolgreich deine Lieblingsfarbe auf" + color + ChatColor.BOLD + " " + color.name() + " " + ChatColor.GRAY + "gesetzt");
+                                    p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.settings.color.set_success").replace("%color%", color.toString()).replace("%color-name%", color.name()));
                                 } catch (Exception e) {
-                                    p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + ChatColor.GRAY + "Bitte gebe etwas ein!" + ChatColor.RED + ChatColor.BOLD + "\n/position settings color <color>");
+                                    p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.settings.color.not_enough_arguments"));
                                 }
                             }
                         }
@@ -142,11 +145,11 @@ public class Commands implements CommandExecutor {
                     } else if (args[0].equalsIgnoreCase("get")) {
                         if (main.getConfig().getBoolean("position.get")) {
                             if (args.length < 3) {
-                                p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + ChatColor.GRAY + "Bitte gebe etwas ein!" + ChatColor.RED + ChatColor.BOLD + "\n/position get <player/pos> <pos-name/player-name>");
+                                p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.get.not_enough_arguments"));
                             } else {
                                 if (args[1].equalsIgnoreCase("player")) {
                                     if (Bukkit.getPlayer(args[2]) == null) {
-                                        p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + ChatColor.GRAY + "Dieser Spieler ist nicht online!" + ChatColor.RED + ChatColor.BOLD + "\n/position get player <player-name>");
+                                        p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.get.player.player_not_online"));
                                     } else {
                                         PositionGetter positionGetter = new PositionGetter(p, args, 2);
                                     }
@@ -158,25 +161,25 @@ public class Commands implements CommandExecutor {
                                         actionbarrequest.removeRequester(p.getUniqueId());
                                         actionbarrequest.setRequester(p.getUniqueId(), main.positionManager.getPosition(p, args[2]));
                                     } else {
-                                        p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + ChatColor.GRAY + "Diese Position wurde noch nicht eingespeichert!" + ChatColor.RED + ChatColor.BOLD + "\n/position save " + args[2]);
+                                        p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.get.pos.position_not_found").replace("%position-name%", args[2]));
                                     }
                                 }
                             }
                         } else {
-                            p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + ChatColor.GRAY + "Diese Funktion wurde" + ChatColor.RED + ChatColor.BOLD + " deaktiviert!");
+                            p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.deactivated"));
                         }
 
                         //Help Command
                     } else if (args[0].equalsIgnoreCase("help")) {
-                        p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + ChatColor.GRAY + "Comming soon...");
+                        p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.help"));
                     } else if (args[0].equalsIgnoreCase("remove")) {
                         if (args.length > 1) {
-                            String error = main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + ChatColor.GRAY + "Diese Position wurde noch nicht eingespeichert!" + ChatColor.RED + ChatColor.BOLD + "\n/position save " + args[1];
+                            String error = main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.remove.position_not_found").replace("%position-name%", args[1]);
                             if (main.positionManager.removePosition(p, args[1], error)) {
-                                p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + ChatColor.GRAY + "Die Position " + ChatColor.GREEN.toString() + ChatColor.BOLD + args[1] + ChatColor.GRAY + " wurde erfolgreich gelöscht.");
+                                p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.remove.position_removed").replace("%position-name%", args[1]));
                             }
                         } else {
-                            p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + ChatColor.GRAY + "Bitte gebe eine vorhandene Position ein!" + ChatColor.RED + ChatColor.BOLD + "\n/position remove <position>");
+                            p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.remove.position_not_found").replace("%position-name%", "<position>"));
                         }
                         //Group Command
                     }
@@ -192,15 +195,15 @@ public class Commands implements CommandExecutor {
                                 try {
                                     groupManager.addGroup(groupname);
                                     groupManager.addPlayer(groupname, p);
-                                    p.sendMessage(main.languageManager.getMessage("group_created").replace("%group%", groupname));
+                                    p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.group.create.group_created").replace("%group%", groupname));
                                 } catch (DuplicateGroupException e) {
-                                    p.sendMessage(main.languageManager.getMessage("group_already_exists").replace("%group%", groupname));
+                                    p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.group.group_already_exists").replace("%group%", groupname));
                                     return true;
                                 } catch (IOException e) {
-                                    p.sendMessage(main.languageManager.getMessage("error_saving_group").replace("%group%", groupname));
+                                    p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.group.error_saving_group").replace("%group%", groupname));
                                     return true;
                                 } catch (GroupNotFoundException e) {
-                                    p.sendMessage(main.languageManager.getMessage("group_not_found").replace("%group%", groupname));
+                                    p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ "+ languageManager.getMessage("command.group.group_not_found").replace("%group%", groupname));
                                     return true;
                                 }
                             }
@@ -214,79 +217,80 @@ public class Commands implements CommandExecutor {
                             Player target = Bukkit.getPlayer(args[3]);
 
                             if (target == null || !target.isOnline()) {
-                                p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + ChatColor.RED + "Dieser §lSpieler§r§c ist nicht auf dem §lServer!");
+                                p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.group.invite.player_not_online"));
                                 return true;
                             }
 
                             try {
                                 if (!groupManager.getPlayers(args[2]).contains(p.getUniqueId())) {
-                                    p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + ChatColor.RED + "Du kannst keinen zu einer Gruppe einladen wenn du nicht selbst in dieser bist!");
+                                    p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.group.invite.failed_not_in_group"));
                                     return true;
                                 }
 
                                 if (groupManager.getPlayers(args[2]).contains(target.getUniqueId())) {
-                                    p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + ChatColor.RED + "Dieser §lSpieler§r§c ist bereits in dieser Gruppe!");
+                                    p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.group.invite.player_already_in_group"));
                                     return true;
                                 }
                             } catch (GroupNotFoundException e) {
-                                p.sendMessage(main.languageManager.getMessage("group_not_found").replace("%group%", args[2]));
+                                p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("group_not_found").replace("%group%", args[2]));
                                 return true;
                             }
 
                             InviteManager invite = new InviteManager(p, target);
 
                             if (main.invites.asMap().containsKey(invite.toString())) {
-                                p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + ChatColor.RED + "Dieser §lSpieler§r§c wurde bereits von dir eingeladen!");
+                                p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.group.invite.player_already_invited"));
                                 return true;
                             }
 
-                            TextComponent inviteMessage = new TextComponent("§7 Du hast §l60sek§r§7 Zeit um zu §lAkzeptieren.");
-                            TextComponent click = new TextComponent("§a[Klick]");
-                            click.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new Text(ChatColor.GREEN + "Klicke um die Einladung anzunehmen.")));
+                            TextComponent inviteMessage = new TextComponent(languageManager.getMessage("group.invite.message.header"));
+                            TextComponent click = new TextComponent(languageManager.getMessage("group.invite.message.click"));
+                            click.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new Text(languageManager.getMessage("group.invite.message.hover"))));
                             click.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/position group accept " + p.getName()));
                             inviteMessage.addExtra(click);
 
                             main.invites.put(invite.toString(), args[2]);
 
-                            target.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + ChatColor.GRAY + "Du wurdest zur Gruppe von §l" + p.getName() + "§r§7 eingeladen");
+                            target.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("group.invite.message.received").replace("%player-name%", p.getName()));
                             target.spigot().sendMessage(inviteMessage);
                         }
 
                         else if (args[1].equalsIgnoreCase("leave")) {
                             if (args.length <= 2) {
-                                p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + ChatColor.RED + "Falsche Benutzung! /position group leave <Group-ID>");
+                                p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.group.leave.not_enough_arguments"));
                                 return true;
                             }
 
                             try {
                                 //Check if the group exists, when not the GroupNotFoundException is thrown in "getPlayers"
                                 if (!groupManager.getPlayers(args[2]).contains(p.getUniqueId())) {
-                                    p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + ChatColor.RED + "Du bist nicht in dieser Gruppe!");
+                                    p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.group.leave.not_in_group"));
                                     return true;
                                 }
                                 groupManager.removePlayer(args[2], p);
                             } catch (GroupNotFoundException e) {
-                                p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + ChatColor.RED + "Diese Gruppen-ID existiert nicht!");
+                                p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.group.group_not_found").replace("%group%", args[2]));
                                 return true;
                             } catch (IOException e) {
-                                p.sendMessage(main.languageManager.getMessage("error_saving_group").replace("%group%", args [2]));
+                                p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("error_saving_group").replace("%group%", args [2]));
                                 return true;
                             }
                         }
 
                         else if (args[1].equalsIgnoreCase("remove")) {
                             if (args.length <= 1) {
-                                p.sendMessage("");
+                                p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.group.remove.not_enough_arguments"));
                                 return true;
                             }
 
                             try {
                                 groupManager.removeGroup(args[2]);
+                                p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.group.remove.success").replace("%group%", args[2]));
                             } catch (GroupNotFoundException e) {
-                                p.sendMessage(main.languageManager.getMessage("group_not_found").replace("%group%", args[2]));
+                                p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("group_not_found").replace("%group%", args[2]));
                                 return true;
                             } catch (IOException e) {
-                                p.sendMessage(main.languageManager.getMessage("error_saving_group").replace("%group%", args[2]));
+                                p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("error_saving_group").replace("%group%", args[2]));
                                 return true;
                             }
 
@@ -294,19 +298,19 @@ public class Commands implements CommandExecutor {
 
                         else if (args[1].equalsIgnoreCase("accept")) {
                             if (args.length <= 2) {
-                                p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + ChatColor.RED + "Falsche Benutzung! /position group accept <Player>");
+                                p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.group.accept.not_enough_arguments"));
                                 return true;
                             }
 
                             if (Bukkit.getPlayer(args[2]) == null) {
-                                p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + ChatColor.RED + "Dieser Spieler ist nicht Online! /position group accept <Player>");
+                                p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.group.accept.player_not_online"));
                                 return true;
                             }
 
                             InviteManager invite = new InviteManager(Bukkit.getPlayer(args[2]), p);
 
                             if (!main.invites.asMap().containsKey(invite.toString())) {
-                                p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + ChatColor.RED + "Dieser Spieler hat dich nicht eingeladen!");
+                                p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.group.accept.no_invitation_from_player"));
                                 return true;
                             }
 
@@ -314,30 +318,30 @@ public class Commands implements CommandExecutor {
 
                             try {
                                 if (groupManager.getPlayers(name).contains(p.getUniqueId())) {
-                                    p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + ChatColor.RED + "Du bist bereits in dieser Gruppe!");
+                                    p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.group.accept.already_in_group:"));
                                     return true;
                                 }
 
                                 groupManager.addPlayer(name, p);
                             } catch (GroupNotFoundException e) {
-                                p.sendMessage(main.languageManager.getMessage("group_not_found").replace("%group%", args[2]));
+                                p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("group_not_found").replace("%group%", args[2]));
                                 return true;
                             } catch (IOException e) {
-                                p.sendMessage(main.languageManager.getMessage("error_saving_group").replace("%group%", name));
+                                p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("error_saving_group").replace("%group%", name));
                                 return true;
                             }
 
-                            p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + ChatColor.GREEN + "Du bist der Gruppe von §l§a" + invite.getSender().getName() + "§r§a beigetreten");
+                            p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.group.accept.joined_the_group"));
                             main.invites.asMap().remove(invite.toString());
                         }
 
                     } else if (args[0].equals("reload")) {
                         main.reloadConfig();
-                        main.languageManager.reloadLanguage();
-                        p.sendMessage(main.languageManager.getMessage("reload_succes"));
+                        languageManager.reloadLanguage();
+                        p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.reload.reload_success"));
                     }
                 } else {
-                    p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + ChatColor.GRAY + "Bitte gebe etwas ein!" + ChatColor.RED + ChatColor.BOLD + "\n/position <save/get/...>");
+                    p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.not_enough_arguments"));
                 }
             }
         }

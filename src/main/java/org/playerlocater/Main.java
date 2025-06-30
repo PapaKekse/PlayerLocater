@@ -65,12 +65,16 @@ public final class Main extends JavaPlugin implements TabCompleter {
 
     public HashMap<Player, InviteManager> playerInvites = new HashMap<>();
 
-    public LanguageManager languageManager;
+    private LanguageManager languageManager;
 
     private GroupManager groupManager;
 
     public GroupManager getGroupManager() {
         return groupManager;
+    }
+
+    public LanguageManager getLanguageManager() {
+        return languageManager;
     }
 
     @Override
