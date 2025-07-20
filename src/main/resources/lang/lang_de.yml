@@ -1,13 +1,18 @@
 command.deactivated: "§4Dieser Command wurde deaktiviert."
 command.not_enough_arguments: "§7Bitte gebe etwas ein. §r§l\n/position <save/get/...>"
+command.error_occurred: "§7Bei der Ausführung des Befehls ist ein Fehler aufgetreten. Bitte wenden Sie sich an den Betreiber des Servers oder an den Entwickler des Plugins."
 
 #Track Command
 command.track.player_not_online: "§7Dieser Spieler ist nicht online! §4§l \n /position track <player-name>"
 
-#Save Command
-command.save.not_enough_arguments: "§7Bitte gebe etwas ein! §4§l \n /position save <Name der position>"
-command.save.position_already_saved: "§7Diese Position ist schon abgespeichert. Bitte gebe etwas anderes ein! §4§l \n /position save <Name der position>"
-command.save.position_saved: "§7Die Position §2§l %position-name% §7wurde erfolgreich abgespeichert."
+#Waypoint Command
+command.waypoint.not_enough_arguments: "§7Bitte gebe etwas ein! §4§l \n /position waypoint <save/remove/get>"
+command.waypoint.save.position_already_saved: "§7Diese Position ist schon abgespeichert. Bitte gebe etwas anderes ein! §4§l \n /position save <Name der position>"
+command.waypoint.save.position_saved: "§7Die Position §2§l %position-name% §7wurde erfolgreich abgespeichert."
+command.waypoint.remove.position_removed: "§7Die Position §2§l%position-name% wurde erfolgreich gelöscht."
+
+command.waypoint.remove.player_not_found: "§7Du hast diese Position noch nicht gespeichert."
+command.waypoint.remove.position_not_found: "§7Diese Position wurde nicht gefunden."
 
 #Settings Command
 command.settings.not_enough_arguments: "§7Bitte gebe etwas ein! §4§l \n /position settings <actionbar/color/...>"
@@ -22,10 +27,6 @@ command.get.pos.position_not_found: "§7Diese Position wurde noch nicht eingespe
 
 #Help Command
 command.help: "§7Coming soon..."
-
-#Remove Command
-command.remove.position_not_found: "§7Diese Position wurde noch nicht eingespeichert. §4§l \n /position save %position-name%"
-command.remove.position_removed: "§7Die Position §a§l %position-name%§7 wurde erfolgreich gelöscht."
 
 #Groups Command
 command.group.group_already_exists: "§7Die Gruppe '%group%' existiert bereits."

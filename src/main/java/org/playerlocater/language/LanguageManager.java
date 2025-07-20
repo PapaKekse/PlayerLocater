@@ -14,7 +14,7 @@ public class LanguageManager {
     public LanguageManager() {
         main = Main.getInstance();
         //Make file the selected language file in config.yml
-        File file = new File(main.getDataFolder(), main.getConfig().getString("language") + ".yml");
+        File file = new File(main.getDataFolder() + "/lang", main.getConfig().getString("language") + ".yml");
         //If The File exists
         if (file.exists()) {
             yamlConfiguration = YamlConfiguration.loadConfiguration(file);
@@ -35,7 +35,7 @@ public class LanguageManager {
     }
 
     public void reloadLanguage() {
-        File file = new File(main.getDataFolder(), main.getConfig().getString("language") + ".yml");
+        File file = new File(main.getDataFolder() + "/lang", main.getConfig().getString("language") + ".yml");
         //If The File exists
         if (file.exists()) {
             yamlConfiguration = YamlConfiguration.loadConfiguration(file);

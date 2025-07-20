@@ -38,7 +38,8 @@ public final class Main extends JavaPlugin implements TabCompleter {
         return instance;
     }
 
-    public PositionManager positionManager = new PositionManager(this);
+    private PositionManager positionManager;
+
     private Translater translater = new Translater();
     public String PLAYERLOCATER_PREFIX = translater.translate("#0995fbP#2280fbl#3c6afco#5555fcc#6f40fca#882bfct#a215fde#bb00fdr");
     public HashMap<UUID, BossBar> PerBossbar = new HashMap<>();
@@ -77,15 +78,19 @@ public final class Main extends JavaPlugin implements TabCompleter {
         return languageManager;
     }
 
+    public PositionManager getPositionManager() {
+        return positionManager;
+    }
+
     @Override
     public void onEnable() {
         saveDefaultConfig();
 
-        saveResource("lang_de.yml", false);
-        saveResource("lang_en.yml", false);
+        saveResource("lang/lang_de.yml", false);
+        saveResource("lang/lang_en.yml", false);
 
+        positionManager = new PositionManager();
         languageManager = new LanguageManager();
-
         groupManager = new GroupManager();
 
         ChatHeadAPI.initialize(this);

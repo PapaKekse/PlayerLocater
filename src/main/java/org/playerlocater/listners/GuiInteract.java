@@ -6,6 +6,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.playerlocater.commands.PositionBrodcast;
+import org.playerlocater.position.exception.PositionDuplicateException;
 import org.playerlocater.utils.Inventorys.GetterPlayer;
 import org.playerlocater.utils.Inventorys.GetterPositions;
 import org.playerlocater.utils.Inventorys.MainGUI;
@@ -14,6 +15,8 @@ import org.playerlocater.utils.GetPositionConfig;
 import org.playerlocater.position.PositionManager;
 import org.playerlocater.Main;
 
+import java.io.IOException;
+
 public class GuiInteract implements Listener {
 
     Main main;
@@ -21,7 +24,7 @@ public class GuiInteract implements Listener {
 
     public GuiInteract(Main main) {
         this.main = main;
-        positionManager = new PositionManager(main);
+        positionManager = main.getPositionManager();
     }
 
     @EventHandler
@@ -115,7 +118,7 @@ public class GuiInteract implements Listener {
       // }
         MainGUI mainGUI = new MainGUI(main);
         GetPositionConfig getPositions = new GetPositionConfig(main);
-        PositionManager positionManager = new PositionManager(main);
+        PositionManager positionManager = main.getPositionManager();
         PositionMessigeTransform messigeTransformer = new PositionMessigeTransform();
         GetterPositions getterPositions = new GetterPositions(main);
 
@@ -168,7 +171,7 @@ public class GuiInteract implements Listener {
     public void PlayerGuiGetterClick(InventoryClickEvent e) {
         MainGUI mainGUI = new MainGUI(main);
         GetPositionConfig getPositions = new GetPositionConfig(main);
-        PositionManager positionManager = new PositionManager(main);
+        PositionManager positionManager = main.getPositionManager();
         PositionMessigeTransform messigeTransformer = new PositionMessigeTransform();
         GetterPlayer getterPlayer = new GetterPlayer(main);
 
@@ -232,7 +235,13 @@ public class GuiInteract implements Listener {
                case 2: // Saver
                    String name = ChatColor.stripColor(e.getCurrentItem().getItemMeta().getDisplayName());
                    p.sendMessage("ja");
-                   positionManager.newPosition(p.getLocation(), p, name);
+                   try {
+                       positionManager.newPosition(p, name, p.getLocation());
+                   } catch (IOException ex) {
+                       throw new RuntimeException(ex);
+                   } catch (PositionDuplicateException duplicateException) {
+                       throw new RuntimeException(duplicateException);
+                   }
                    p.sendMessage(main.PLAYERLOCATER_PREFIX + org.bukkit.ChatColor.DARK_GRAY + " ◘ " + org.bukkit.ChatColor.GRAY + "Die Position " + org.bukkit.ChatColor.GREEN.toString() + org.bukkit.ChatColor.BOLD + name + org.bukkit.ChatColor.GRAY + " wurde erfolgreich abgespeichert.");
                    return;
                default:

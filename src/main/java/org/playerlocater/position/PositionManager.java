@@ -1,76 +1,98 @@
 package org.playerlocater.position;
 
-import org.bukkit.Bukkit;
+import com.google.common.reflect.TypeToken;
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 import org.bukkit.Location;
-import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.playerlocater.Main;
-import org.playerlocater.utils.GetPositionConfig;
+import org.playerlocater.position.exception.PlayerNotFoundException;
+import org.playerlocater.position.exception.PositionDuplicateException;
+import org.playerlocater.position.exception.PositionNotFoundException;
 
-import java.io.File;
-import java.io.IOException;
-import java.util.List;
-import java.util.logging.Level;
+import java.io.*;
+import java.lang.reflect.Type;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
 
 public class PositionManager {
-    Main main;
-    GetPositionConfig getPositions;
+    private File file = new File(Main.getInstance().getDataFolder(), "positions.json");
 
-    public PositionManager(Main main) {
-        this.main = main;
-        getPositions = new GetPositionConfig(main);
-    }
+    public boolean newPosition(Player player, String positionName, Location location) throws IOException, PositionDuplicateException {
+        Map<UUID, Map<String, SimpleLocation>> positions;
+        Map<String, SimpleLocation> position;
 
-    public void newPosition(Location location, Player player, String positionname) {
-        YamlConfiguration positions = YamlConfiguration.loadConfiguration(getPositions.getPlayerConfig(player));
+        Type mapToken = new TypeToken<Map<UUID, Map<String, SimpleLocation>>>() {}.getType();
+        Gson gson = new GsonBuilder().setPrettyPrinting().create();
 
-        positions.set("positions." + positionname, location);
-
-        List<String> list = positions.getStringList("NAME");
-        list.add(positionname);
-
-        positions.set("NAME", list);
-
-        try {
-            positions.save(getPositions.getPlayerConfig(player));
-        } catch (IOException e) {
-            throw new RuntimeException(e);
+        if(!file.exists()) {
+            file.createNewFile();
         }
 
-    }
+        try (Reader reader = new FileReader(file)) {
+            positions = gson.fromJson(reader, mapToken);
+            if (positions == null) {
+                positions = new HashMap<>();
+            }
+        }
 
-    public Location getPosition(Player player, String positionname) {
-        YamlConfiguration playerConfig = YamlConfiguration.loadConfiguration(getPositions.getPlayerConfig(player));
-        Location location = (Location) playerConfig.get("positions." + positionname);
-
-        return location;
-    }
-
-    public boolean removePosition(Player player, String positionname, String errormessage) {
-        Boolean finish = false;
-
-        GetPositionConfig getPositionConfig = new GetPositionConfig(main);
-        File file = getPositionConfig.getPlayerConfig(player);
-        YamlConfiguration positions = YamlConfiguration.loadConfiguration(file);
-
-        List<String> list = positions.getStringList("NAME");
-        if (list.contains(positionname) && positions.contains("positions." + positionname)) {
-            list.remove(positionname);
-            positions.set("positions." + positionname, null);
-            finish = true;
+        if (!positions.containsKey((player.getUniqueId()))) { //If no Position was saved from a Player
+            position = new HashMap<>();
+            position.put(positionName, new SimpleLocation(location));
+            positions.put(player.getUniqueId(), position);
         } else {
-            player.sendMessage(errormessage);
+            position = positions.get(player.getUniqueId());
+            if (position.containsKey(positionName)) throw new PositionDuplicateException("This position already exists.");
+            position.put(positionName, new SimpleLocation(location));
         }
 
-        positions.set("NAME", list);
-
-        try {
-            positions.save(file);
-        } catch (IOException e) {
-            Bukkit.getLogger().log(Level.SEVERE ,"Could not save positions file in PositionSavetter.\nHere is the stack trace:");
-            e.printStackTrace();
+        try (Writer writer = new FileWriter(file)) {
+            gson.toJson(positions, writer);
         }
-        return finish;
+
+        return true;
+    }
+
+    public Location getPosition(Player player, String positionName) throws IOException, PlayerNotFoundException, PositionNotFoundException {
+        Map<UUID, Map<String, SimpleLocation>> positions;
+
+        Type mapToken = new TypeToken<Map<UUID, Map<String, SimpleLocation>>>() {}.getType();
+        Gson gson = new GsonBuilder().setPrettyPrinting().create();
+
+        try (Reader reader = new FileReader(file)) {
+            positions = gson.fromJson(reader, mapToken);
+        }
+
+        if (positions == null || !positions.containsKey(player.getUniqueId())) throw new PlayerNotFoundException("The player does not exist in the \"positions.json\" file.");
+        if (!positions.get(player.getUniqueId()).containsKey(positionName)) throw new PositionNotFoundException("This position does not exist in the \"positions.json\" file.");
+
+        SimpleLocation simpleLocation = positions.get(player.getUniqueId()).get(positionName);
+        return simpleLocation.toLocation();
+    }
+
+    public boolean removePosition(Player player, String positionName) throws IOException, PlayerNotFoundException, PositionNotFoundException {
+        Map<UUID, Map<String, SimpleLocation>> positions;
+        Map<String, SimpleLocation> position;
+
+        Type mapToken = new TypeToken<Map<UUID, Map<String, SimpleLocation>>>() {}.getType();
+        Gson gson = new GsonBuilder().setPrettyPrinting().create();
+
+        try (Reader reader = new FileReader(file)) {
+            positions = gson.fromJson(reader, mapToken);
+        }
+
+        if (positions == null || !positions.containsKey(player.getUniqueId())) throw new PlayerNotFoundException("The player does not exist in the \"positions.json\" file.");
+
+        position = positions.get(player.getUniqueId());
+        if (!position.containsKey(positionName)) throw new PositionNotFoundException("This position does not exist in the \"positions.json\" file.");
+
+        position.remove(positionName);
+
+        try (Writer writer = new FileWriter(file)) {
+            gson.toJson(positions, writer);
+        }
+        return true;
     }
 
 }
