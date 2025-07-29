@@ -18,14 +18,14 @@ import java.util.UUID;
 public class BossbarBrodcastScheduler {
     private Main main;
     private PositionMessigeTransform transform = new PositionMessigeTransform();
-    private Bossbarrequest request;
+    private BossBarRequest request;
     private CreateBossbar bossbar = new CreateBossbar();
 
 
 
     public BossbarBrodcastScheduler(Main main) {
         this.main = main;
-        request = new Bossbarrequest(main);
+        request = main.getBossBarRequest();
     }
 
     public void start() {

@@ -1,6 +1,7 @@
 package org.playerlocater.groups;
 
 import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
 import org.bukkit.entity.Player;
 import org.playerlocater.Main;
@@ -98,7 +99,7 @@ public class GroupManager {
     }
 
     private void saveGroupJsonFile() throws IOException {
-        Gson gson = new Gson();
+        Gson gson = new GsonBuilder().setPrettyPrinting().create();
         FileWriter writer = new FileWriter(file);
         gson.toJson(groups, writer);
         writer.close();

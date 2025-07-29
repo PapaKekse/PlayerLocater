@@ -45,7 +45,7 @@ public class Commands implements CommandExecutor {
         MainGUI gui = new MainGUI(main);
         GetPositionConfig getPositionConfig = new GetPositionConfig(main);
         Actionbarrequest actionbarrequest = new Actionbarrequest(main);
-        Bossbarrequest bossbarrequest = new Bossbarrequest(main);
+        BossBarRequest bossbarrequest = main.getBossBarRequest();
 
         LanguageManager languageManager = main.getLanguageManager();
 
@@ -101,7 +101,7 @@ public class Commands implements CommandExecutor {
                                         + "\n" + ChatColor.GOLD + "ActiveWorkers: §f" + Bukkit.getScheduler().getActiveWorkers().size()
                                         + "\n" + ChatColor.GOLD + "PendingTasks: §f" + Bukkit.getScheduler().getPendingTasks().size()
                                         + "\n" + ChatColor.GOLD + "ID'S: §f" + main.ids.get("Actionbar") + " | " + main.ids.get("Bossbar")
-                                        + "\n" + ChatColor.GOLD + "Bossbarrequest's: §f" + main.BBrequester.toString()
+                                        + "\n" + ChatColor.GOLD + "Bossbarrequest's: §f" + main.getBossBarRequest().getRequesters().toString()
                                         + "\n" + ChatColor.GOLD + "Actionbarrequest's: §f" + "COMMAND: debug" + //main.ABrequester.toString()
                                 ChatHeadAPI.getInstance().getHeadAsString(p.getUniqueId(), true, ChatHeadAPI.defaultSource)
                         );

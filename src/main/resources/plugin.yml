@@ -5,5 +5,3 @@ api-version: 1.21.4
 author: PapaKekse
 website: https://www.papakekse.de
 description: Plugin alles rum um Positionen.
-commands:
-  position:

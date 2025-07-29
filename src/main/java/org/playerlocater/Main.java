@@ -2,6 +2,8 @@ package org.playerlocater;
 
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
+import dev.jorel.commandapi.CommandAPI;
+import dev.jorel.commandapi.CommandAPIBukkitConfig;
 import net.kyori.adventure.bossbar.BossBar;
 import net.minso.chathead.API.ChatHeadAPI;
 import org.bukkit.Bukkit;
@@ -10,7 +12,7 @@ import org.bukkit.Location;
 import org.bukkit.command.TabCompleter;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
-import org.playerlocater.commands.Commands;
+import org.playerlocater.commands.PositionCommand;
 import org.playerlocater.groups.GroupManager;
 import org.playerlocater.language.LanguageManager;
 import org.playerlocater.groups.InviteManager;
@@ -18,7 +20,6 @@ import org.playerlocater.listners.*;
 import org.playerlocater.position.PositionManager;
 import org.playerlocater.schedules.ShareBrodcastScheduler;
 import org.playerlocater.schedules.BossbarBrodcastScheduler;
-import org.playerlocater.tabcompleter.CommandsTabCompleter;
 import org.playerlocater.utils.*;
 
 import java.io.*;
@@ -32,13 +33,16 @@ public final class Main extends JavaPlugin implements TabCompleter {
     @Override
     public void onLoad() {
         instance = this;
+        positionManager = new PositionManager();
+        languageManager = new LanguageManager();
+        groupManager = new GroupManager();
+        CommandAPI.onLoad(new CommandAPIBukkitConfig(this).silentLogs(true));
+        new PositionCommand();
     }
 
     public static Main getInstance() {
         return instance;
     }
-
-    private PositionManager positionManager;
 
     private Translater translater = new Translater();
     public String PLAYERLOCATER_PREFIX = translater.translate("#0995fbP#2280fbl#3c6afco#5555fcc#6f40fca#882bfct#a215fde#bb00fdr");
@@ -48,7 +52,6 @@ public final class Main extends JavaPlugin implements TabCompleter {
     public HashMap<UUID, org.bukkit.ChatColor> Color;
     public HashMap<String, Location> Saver;
 
-    public HashMap<UUID, UUID>  BBposition = new HashMap<>();
     public List<UUID> PerBossbarPlayers = new ArrayList<>();
 
     //Share TASK
@@ -58,7 +61,6 @@ public final class Main extends JavaPlugin implements TabCompleter {
     public List<UUID> ShareBrodcastRequester_PRIVAT = new ArrayList<>();
 
 
-    public List<UUID> BBrequester = new ArrayList<>();
     public CreateBossbar bossbar = new CreateBossbar();
 
     public HashMap<String, String> invites_old = new HashMap<>();
@@ -66,32 +68,37 @@ public final class Main extends JavaPlugin implements TabCompleter {
 
     public HashMap<Player, InviteManager> playerInvites = new HashMap<>();
 
+    private BossBarRequest bossBarRequest = new BossBarRequest();
+
     private LanguageManager languageManager;
-
     private GroupManager groupManager;
+    private PositionManager positionManager;
 
+    public BossBarRequest getBossBarRequest() {
+        return bossBarRequest;
+    }
     public GroupManager getGroupManager() {
         return groupManager;
     }
-
     public LanguageManager getLanguageManager() {
         return languageManager;
     }
-
     public PositionManager getPositionManager() {
         return positionManager;
     }
 
+
+
+
+
     @Override
     public void onEnable() {
+        CommandAPI.onEnable();
+
         saveDefaultConfig();
 
         saveResource("lang/lang_de.yml", false);
         saveResource("lang/lang_en.yml", false);
-
-        positionManager = new PositionManager();
-        languageManager = new LanguageManager();
-        groupManager = new GroupManager();
 
         ChatHeadAPI.initialize(this);
 
@@ -103,9 +110,6 @@ public final class Main extends JavaPlugin implements TabCompleter {
         //Actionbar: for Sharing
         ShareBrodcastScheduler ABscheduler = new ShareBrodcastScheduler(this);
         //COMMAND ABscheduler.start();
-
-        getCommand("position").setExecutor(new Commands(this));
-        getCommand("position").setTabCompleter(new CommandsTabCompleter(this));
 
         //Register Events
         Bukkit.getPluginManager().registerEvents(new TabPosition(this), this);
@@ -153,6 +157,8 @@ public final class Main extends JavaPlugin implements TabCompleter {
 
     @Override
     public void onDisable() {
+        CommandAPI.onDisable();
+
         for (UUID uuid : bossbar.getBossbarList()) {
             BossBar bossBar = bossbar.getBossbar(uuid);
             Player player = Bukkit.getPlayer(uuid);
