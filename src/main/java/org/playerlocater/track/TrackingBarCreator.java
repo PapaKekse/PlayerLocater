@@ -12,7 +12,7 @@ public class TrackingBarCreator {
 
     public void createBossBar(UUID pursued) {
         //System.out.println("BossBar for Player: " + Bukkit.getPlayer(pursued).getName() + " created!");
-        BossBar bossBar = BossBar.bossBar(Component.text("Temp-Name"), 0.0f, BossBar.Color.WHITE, BossBar.Overlay.PROGRESS);
+        BossBar bossBar = BossBar.bossBar(Component.text("§aLoading..."), 0.0f, BossBar.Color.WHITE, BossBar.Overlay.PROGRESS);
         TargetBossBars.put(pursued, bossBar);
     }
 

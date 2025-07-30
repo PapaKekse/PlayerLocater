@@ -2,7 +2,12 @@ command.deactivated: "§4This command has been deactivated."
 command.not_enough_arguments: "§7Please enter something. §r§l\n/position <save/get/...>"
 
 #Track Command
-command.track.player_not_online: "§7This player is not online! §4§l \n /position track <player-name>"
+command.track.success: "§Succes"
+command.track.player_not_online: "§This player is not online! §4§l \n /position track <player-name>"
+
+#UnTrackCommand
+command.untrack.success: "§Succes"
+command.untrack.player_not_online: "§This player is not online! §4§l \n /position untrack <player-name>"
 
 #Save Command
 command.save.not_enough_arguments: "§7Please enter something! §4§l \n /position save <name of the position>"

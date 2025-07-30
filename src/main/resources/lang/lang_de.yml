@@ -3,7 +3,12 @@ command.not_enough_arguments: "§7Bitte gebe etwas ein. §r§l\n/position <save/
 command.error_occurred: "§7Bei der Ausführung des Befehls ist ein Fehler aufgetreten. Bitte wenden Sie sich an den Betreiber des Servers oder an den Entwickler des Plugins."
 
 #Track Command
+command.track.success: "§aErfolg"
 command.track.player_not_online: "§7Dieser Spieler ist nicht online! §4§l \n /position track <player-name>"
+
+#UnTrackCommand
+command.untrack.success: "§aErfolg"
+command.untrack.player_not_online: "§7Dieser Spieler ist nicht online! §4§l \n /position track <player-name>"
 
 #Waypoint Command
 command.waypoint.not_enough_arguments: "§7Bitte gebe etwas ein! §4§l \n /position waypoint <save/remove/get>"
