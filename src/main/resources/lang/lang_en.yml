@@ -54,3 +54,6 @@ command.group.accept.joined_the_group: "§aYou have joined the group of §l§a %
 
 #Reload Command
 command.reload.reload_success: "Successfully reloaded!"
+
+#Tracking
+tracking.player_left_game: "The player %player-name% has left the game."

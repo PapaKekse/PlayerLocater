@@ -3,12 +3,12 @@ package org.playerlocater.commands;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.playerlocater.Main;
-import org.playerlocater.utils.PositionMessigeTransform;
+import org.playerlocater.utils.PositionMessageTransformer;
 import org.playerlocater.utils.Settings;
 import org.playerlocater.utils.Translater;
 
 public class PositionBrodcast {
-    PositionMessigeTransform transform = new PositionMessigeTransform();
+    PositionMessageTransformer transform = new PositionMessageTransformer();
     Translater translater = new Translater();
     Settings settings;
     Main main;

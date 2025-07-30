@@ -8,7 +8,6 @@ import org.bukkit.scheduler.BukkitScheduler;
 import org.playerlocater.Main;
 import org.playerlocater.display.ShareDisplay;
 import org.playerlocater.groups.GroupManager;
-import org.playerlocater.groups.exceptions.GroupNotFoundException;
 import org.playerlocater.utils.*;
 
 import java.util.HashMap;
@@ -17,7 +16,7 @@ import java.util.UUID;
 public class ShareBrodcastScheduler {
   private Main main;
   private Settings settings;
-  private PositionMessigeTransform transform;
+  private PositionMessageTransformer transform;
   private Translater translater = new Translater();
   public int taskid;
   private Actionbarrequest request;
@@ -27,7 +26,7 @@ public class ShareBrodcastScheduler {
     public ShareBrodcastScheduler(Main main) {
         this.main = main;
         settings = new Settings(this.main);
-        transform = new PositionMessigeTransform();
+        transform = new PositionMessageTransformer();
         request = new Actionbarrequest(main);
     }
 
@@ -40,8 +39,8 @@ public class ShareBrodcastScheduler {
               //----------
               //PUBLIC SHARE
               //----------------------------------------------------------------
-              main.ShareBrodcastRequester.forEach(player -> {
-                  String group_code = "";
+              //main.ShareBrodcastRequester.forEach(player -> {
+              //    String group_code = "";
                   // try {
                   //     if (groupManager.getPlayerGroup(Bukkit.getPlayer(player)) != null) { //check if the player is in a group
                   //         group_code = groupManager.getPlayerGroup(Bukkit.getPlayer(player)); //get the group_code
@@ -52,7 +51,7 @@ public class ShareBrodcastScheduler {
                   // } catch (GroupNotFoundException e) {
                   //     Bukkit.getLogger().warning(e.toString());
                   // }
-              });
+             // });
 
               //----------
               //PRIVAT SHARE
@@ -104,7 +103,7 @@ public class ShareBrodcastScheduler {
               }*/
           }
       }, 0L, 40L);
-      main.ids.put("Actionbar", taskid);
+      //main.ids.put("Actionbar", taskid);
   }
 
     public void ActionbarMessege(String message, Player player) {

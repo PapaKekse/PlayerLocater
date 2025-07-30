@@ -8,7 +8,7 @@ public class PositionCommand {
     public PositionCommand() {
         new CommandAPICommand("position")
                 .withAliases("pos")
-                .withSubcommand(DebugCommand.getCommand()) //Debug Command
+                //.withSubcommand(DebugCommand.getCommand()) //Debug Command
                 .withSubcommand(WaypointCommand.getCommand()) //Waypoint Command
                 .withSubcommand(ReloadCommand.getCommand()) //Reload Command
                 .withSubcommand(GroupCommand.getCommand()) //Group Command

@@ -14,7 +14,7 @@ import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.playerlocater.Main;
 import org.playerlocater.groups.GroupManager;
-import org.playerlocater.groups.InviteManager;
+import org.playerlocater.groups.Invite;
 import org.playerlocater.groups.exceptions.DuplicateGroupException;
 import org.playerlocater.groups.exceptions.GroupNotFoundException;
 import org.playerlocater.language.LanguageManager;
@@ -41,11 +41,10 @@ public class Commands implements CommandExecutor {
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         Settings settings = new Settings(main);
 
-        PositionMessigeTransform transform = new PositionMessigeTransform();
+        PositionMessageTransformer transform = new PositionMessageTransformer();
         MainGUI gui = new MainGUI(main);
         GetPositionConfig getPositionConfig = new GetPositionConfig(main);
         Actionbarrequest actionbarrequest = new Actionbarrequest(main);
-        BossBarRequest bossbarrequest = main.getBossBarRequest();
 
         LanguageManager languageManager = main.getLanguageManager();
 
@@ -56,7 +55,7 @@ public class Commands implements CommandExecutor {
             String filename = "/" + p.getUniqueId().toString() + ".yml";
             File file = new File(Path, filename);
             YamlConfiguration positions = YamlConfiguration.loadConfiguration(file);
-            PositionMessigeTransform messigeTransform = new PositionMessigeTransform();
+            PositionMessageTransformer messigeTransform = new PositionMessageTransformer();
 
             List<String> list = Arrays.asList("share", "settings", "get", "debug", "help", "save", "remove", "track", "clear", "code", "group", "reload", "remove");
 
@@ -67,19 +66,19 @@ public class Commands implements CommandExecutor {
 
                     //remove the Bossbar (Bossbar is from the track command)
                     if (args[0].equalsIgnoreCase("clear")) {
-                        main.bossbar.getBossbar(bossbarrequest.getRequestTarget(p.getUniqueId())).removeViewer(p);
+                     //   main.getTrackingManager().getTrackingBarCreator().getBossBar(bossbarrequest.getRequestTarget(p.getUniqueId())).removeViewer(p);
                     }
                     //Track Command
                     else if (args[0].equalsIgnoreCase("track")) {
-                        bossbarrequest.removeRequester(p.getUniqueId());
+                       // bossbarrequest.removeRequester(p.getUniqueId());
                         if (args.length > 1) {
                             if (Bukkit.getPlayer(args[1]) == null) {
                                 p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.track.player_not_online"));
                             } else {
-                                if (!main.bossbar.getBossbarList().contains(Bukkit.getPlayer(args[1]).getUniqueId())) {
-                                    main.bossbar.createBossbar(Bukkit.getPlayer(args[1]).getUniqueId());
+                                if (!main.getTrackingManager().getTrackingBarCreator().getBossBarList().contains(Bukkit.getPlayer(args[1]).getUniqueId())) {
+                                    main.getTrackingManager().getTrackingBarCreator().createBossBar(Bukkit.getPlayer(args[1]).getUniqueId());
                                 }
-                                bossbarrequest.setRequester(p.getUniqueId(), Bukkit.getPlayer(args[1]).getUniqueId());
+                             //   bossbarrequest.setRequester(p.getUniqueId(), Bukkit.getPlayer(args[1]).getUniqueId());
                             }
                         }
                     //Share Command
@@ -100,8 +99,7 @@ public class Commands implements CommandExecutor {
                                         + "\n" + ChatColor.GOLD + "Actionbarvisibility: §f" + String.valueOf(settings.getActionbarVisibility(p.getUniqueId()))
                                         + "\n" + ChatColor.GOLD + "ActiveWorkers: §f" + Bukkit.getScheduler().getActiveWorkers().size()
                                         + "\n" + ChatColor.GOLD + "PendingTasks: §f" + Bukkit.getScheduler().getPendingTasks().size()
-                                        + "\n" + ChatColor.GOLD + "ID'S: §f" + main.ids.get("Actionbar") + " | " + main.ids.get("Bossbar")
-                                        + "\n" + ChatColor.GOLD + "Bossbarrequest's: §f" + main.getBossBarRequest().getRequesters().toString()
+                                       // + "\n" + ChatColor.GOLD + "ID'S: §f" + main.ids.get("Actionbar") + " | " + main.ids.get("Bossbar")
                                         + "\n" + ChatColor.GOLD + "Actionbarrequest's: §f" + "COMMAND: debug" + //main.ABrequester.toString()
                                 ChatHeadAPI.getInstance().getHeadAsString(p.getUniqueId(), true, ChatHeadAPI.defaultSource)
                         );
@@ -247,12 +245,12 @@ public class Commands implements CommandExecutor {
                                 return true;
                             }
 
-                            InviteManager invite = new InviteManager(p, target);
+                            Invite invite = new Invite(p, target);
 
-                            if (main.invites.asMap().containsKey(invite.toString())) {
-                                p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.group.invite.player_already_invited"));
-                                return true;
-                            }
+                            //if (main.invites.asMap().containsKey(invite.toString())) {
+                            //    p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.group.invite.player_already_invited"));
+                            //    return true;
+                            //}
 
                             TextComponent inviteMessage = new TextComponent(languageManager.getMessage("group.invite.message.header"));
                             TextComponent click = new TextComponent(languageManager.getMessage("group.invite.message.click"));
@@ -260,7 +258,7 @@ public class Commands implements CommandExecutor {
                             click.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/position group accept " + p.getName()));
                             inviteMessage.addExtra(click);
 
-                            main.invites.put(invite.toString(), args[2]);
+                            //main.invites.put(invite.toString(), args[2]);
 
                             target.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("group.invite.message.received").replace("%player-name%", p.getName()));
                             target.spigot().sendMessage(inviteMessage);
@@ -312,32 +310,32 @@ public class Commands implements CommandExecutor {
                                 return true;
                             }
 
-                            InviteManager invite = new InviteManager(Bukkit.getPlayer(args[2]), p);
+                            Invite invite = new Invite(Bukkit.getPlayer(args[2]), p);
 
-                            if (!main.invites.asMap().containsKey(invite.toString())) {
-                                p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.group.accept.no_invitation_from_player"));
-                                return true;
-                            }
+                            //if (!main.invites.asMap().containsKey(invite.toString())) {
+                            //    p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.group.accept.no_invitation_from_player"));
+                            //    return true;
+                            //}
 
-                            String name = main.invites.asMap().get(invite.toString());
+                            //String name = main.invites.asMap().get(invite.toString());
 
-                            try {
-                                if (groupManager.getPlayers(name).contains(p.getUniqueId())) {
-                                    p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.group.accept.already_in_group:"));
-                                    return true;
-                                }
+                            //try {
+                            //    if (groupManager.getPlayers(name).contains(p.getUniqueId())) {
+                            //        p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.group.accept.already_in_group:"));
+                            //        return true;
+                            //    }
 
-                                groupManager.addPlayer(name, p);
-                            } catch (GroupNotFoundException e) {
-                                p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("group_not_found").replace("%group%", args[2]));
-                                return true;
-                            } catch (IOException e) {
-                                p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("error_saving_group").replace("%group%", name));
-                                return true;
-                            }
+                            //    groupManager.addPlayer(name, p);
+                            //} catch (GroupNotFoundException e) {
+                            //    p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("group_not_found").replace("%group%", args[2]));
+                            //    return true;
+                            //} catch (IOException e) {
+                            //    p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("error_saving_group").replace("%group%", name));
+                            //    return true;
+                            //}
 
-                            p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.group.accept.joined_the_group"));
-                            main.invites.asMap().remove(invite.toString());
+                           //p.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.group.accept.joined_the_group"));
+                           ////main.invites.asMap().remove(invite.toString());
 
 
                         } else if (args[0].equals("reload")) {

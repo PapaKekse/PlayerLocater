@@ -7,17 +7,17 @@ import net.md_5.bungee.api.chat.ClickEvent;
 import net.md_5.bungee.api.chat.HoverEvent;
 import net.md_5.bungee.api.chat.TextComponent;
 import net.md_5.bungee.api.chat.hover.content.Text;
-import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 import org.playerlocater.Main;
 import org.playerlocater.groups.GroupManager;
-import org.playerlocater.groups.InviteManager;
+import org.playerlocater.groups.Invite;
 import org.playerlocater.groups.exceptions.DuplicateGroupException;
 import org.playerlocater.groups.exceptions.GroupNotFoundException;
 import org.playerlocater.language.LanguageManager;
 
 import java.io.IOException;
+import java.util.Map;
 
 public class GroupCommand {
     public static CommandAPICommand getCommand() {
@@ -72,9 +72,9 @@ public class GroupCommand {
                                         return;
                                     }
 
-                                    InviteManager invite = new InviteManager(sender, target);
+                                    Invite invite = new Invite(sender, target);
 
-                                    if (main.invites.asMap().containsKey(invite.toString())) {
+                                    if (groupManager.getInvites().asMap().containsKey(invite.toString())) {
                                         sender.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.group.invite.player_already_invited"));
                                         return;
                                     }
@@ -85,7 +85,7 @@ public class GroupCommand {
                                     click.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/position group accept " + sender.getName()));
                                     inviteMessage.addExtra(click);
 
-                                    main.invites.put(invite.toString(), groupName);
+                                    groupManager.addInvite(invite, groupName);
 
                                     target.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("group.invite.message.received").replace("%player-name%", sender.getName()));
                                     target.spigot().sendMessage(inviteMessage);
@@ -131,6 +131,8 @@ public class GroupCommand {
                         new CommandAPICommand("accept")
                                 .withArguments(new PlayerArgument("player"))
                                 .executesPlayer((sender, args) -> {
+                                    Map<Invite, String> invites = groupManager.getInvites().asMap();
+
                                     Player target = (Player) args.get("player");
 
                                     if (target == null) {
@@ -138,14 +140,14 @@ public class GroupCommand {
                                         return;
                                     }
 
-                                    InviteManager invite = new InviteManager(target, sender);
+                                    Invite invite = new Invite(target, sender);
 
-                                    if (!main.invites.asMap().containsKey(invite.toString())) {
+                                    if (!invites.containsKey(invite)) {
                                         sender.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.group.accept.no_invitation_from_player"));
                                         return;
                                     }
 
-                                    String name = main.invites.asMap().get(invite.toString());
+                                    String name = invites.get(invite);
 
                                     try {
                                         if (groupManager.getPlayers(name).contains(sender.getUniqueId())) {
@@ -162,8 +164,8 @@ public class GroupCommand {
                                         return;
                                     }
 
-                                    sender.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.group.accept.joined_the_group"));
-                                    main.invites.asMap().remove(invite.toString());
+                                    sender.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.group.accept.joined_the_group").replace("%player-name%", target.getName()));
+                                    invites.remove(invite.toString());
                                 })
                 )
                 ;

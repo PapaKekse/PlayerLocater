@@ -10,7 +10,7 @@ import org.playerlocater.position.exception.PositionDuplicateException;
 import org.playerlocater.utils.Inventorys.GetterPlayer;
 import org.playerlocater.utils.Inventorys.GetterPositions;
 import org.playerlocater.utils.Inventorys.MainGUI;
-import org.playerlocater.utils.PositionMessigeTransform;
+import org.playerlocater.utils.PositionMessageTransformer;
 import org.playerlocater.utils.GetPositionConfig;
 import org.playerlocater.position.PositionManager;
 import org.playerlocater.Main;
@@ -119,7 +119,7 @@ public class GuiInteract implements Listener {
         MainGUI mainGUI = new MainGUI(main);
         GetPositionConfig getPositions = new GetPositionConfig(main);
         PositionManager positionManager = main.getPositionManager();
-        PositionMessigeTransform messigeTransformer = new PositionMessigeTransform();
+        PositionMessageTransformer messigeTransformer = new PositionMessageTransformer();
         GetterPositions getterPositions = new GetterPositions(main);
 
         if (ChatColor.translateAlternateColorCodes('&', e.getView().getTitle()).contains(main.PLAYERLOCATER_PREFIX + org.bukkit.ChatColor.DARK_GRAY + " | " + org.bukkit.ChatColor.GRAY + "Position-Getter") && e.getCurrentItem() != null) {
@@ -172,7 +172,7 @@ public class GuiInteract implements Listener {
         MainGUI mainGUI = new MainGUI(main);
         GetPositionConfig getPositions = new GetPositionConfig(main);
         PositionManager positionManager = main.getPositionManager();
-        PositionMessigeTransform messigeTransformer = new PositionMessigeTransform();
+        PositionMessageTransformer messigeTransformer = new PositionMessageTransformer();
         GetterPlayer getterPlayer = new GetterPlayer(main);
 
         if (ChatColor.translateAlternateColorCodes('&', e.getView().getTitle()).contains(main.PLAYERLOCATER_PREFIX + org.bukkit.ChatColor.DARK_GRAY + " | " + org.bukkit.ChatColor.GRAY + "Player-Getter") && e.getCurrentItem() != null) {

@@ -6,7 +6,7 @@ import org.bukkit.Location;
 import org.bukkit.entity.Player;
 
 
-public class PositionMessigeTransform {
+public class PositionMessageTransformer {
     Translater translater = new Translater();
 
     int X1p;
@@ -57,8 +57,8 @@ public class PositionMessigeTransform {
         recipiens.sendMessage(translater.translate("#fd00e4") + ChatColor.BOLD + " Z " + ChatColor.RESET + Z1p);
     }
 
-    public String TransformToBar(String X, String Y, String Z, ChatColor color, ChatColor boldcolor) {
-        return (boldcolor.toString() + ChatColor.BOLD + "X " + color + X + " " + boldcolor + ChatColor.BOLD + "Y " + color + Y + " " + boldcolor + ChatColor.BOLD + "Z " + color +  Z);
+    public static String transformToBar(Location location, ChatColor color, ChatColor boldColor) {
+        return (boldColor.toString() + ChatColor.BOLD + "X " + color + location.getBlockX() + " " + boldColor + ChatColor.BOLD + "Y " + color + location.getBlockY() + " " + boldColor + ChatColor.BOLD + "Z " + color +  location.getBlockZ());
     }
 
     public int getprivateX() {

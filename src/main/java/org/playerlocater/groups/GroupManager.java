@@ -1,5 +1,7 @@
 package org.playerlocater.groups;
 
+import com.google.common.cache.Cache;
+import com.google.common.cache.CacheBuilder;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
@@ -11,15 +13,16 @@ import org.playerlocater.groups.exceptions.GroupNotFoundException;
 import java.io.*;
 import java.lang.reflect.Type;
 import java.util.*;
+import java.util.concurrent.TimeUnit;
 
 public class GroupManager {
 
-    Map<String, List<UUID>> groups;
+    private Map<String, List<UUID>> groups;
+    private Cache<Invite, String> invites = CacheBuilder.newBuilder().expireAfterWrite(60, TimeUnit.SECONDS).build();
 
     private File file = new File(Main.getInstance().getDataFolder(), "groups.json");
 
     public GroupManager() {
-
         try {
             Gson gson = new Gson();
             if (file.exists()) {
@@ -105,4 +108,11 @@ public class GroupManager {
         writer.close();
     }
 
+    public Cache<Invite, String> getInvites() {
+        return invites;
+    }
+
+    public void addInvite(Invite invite, String groupName) {
+        invites.put(invite, groupName);
+    }
 }

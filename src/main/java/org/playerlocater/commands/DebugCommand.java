@@ -19,8 +19,8 @@ public class DebugCommand {
                                     + "\n" + ChatColor.GOLD + "Actionbarvisibility: §f" + String.valueOf(settings.getActionbarVisibility(sender.getUniqueId()))
                                     + "\n" + ChatColor.GOLD + "ActiveWorkers: §f" + Bukkit.getScheduler().getActiveWorkers().size()
                                     + "\n" + ChatColor.GOLD + "PendingTasks: §f" + Bukkit.getScheduler().getPendingTasks().size()
-                                    + "\n" + ChatColor.GOLD + "ID'S: §f" + main.ids.get("Actionbar") + " | " + main.ids.get("Bossbar")
-                                    + "\n" + ChatColor.GOLD + "Bossbarrequest's: §f" + main.getBossBarRequest().getRequesters().toString()
+                                    //+ "\n" + ChatColor.GOLD + "ID'S: §f" + main.ids.get("Actionbar") + " | " + main.ids.get("Bossbar")
+                                    //+ "\n" + ChatColor.GOLD + "Bossbarrequest's: §f" + main.getBossBarRequest().getRequesters().toString()
                                     + "\n" + ChatColor.GOLD + "Actionbarrequest's: §f" + "COMMAND: debug"  //main.ABrequester.toString()
                     );
                 });
