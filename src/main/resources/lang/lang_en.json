@@ -1,0 +1,61 @@
+{
+  "command.deactivated": "§4This command has been deactivated.",
+  "command.not_enough_arguments": "§7Please enter something. §r§l\n/position <save/get/...>",
+  "command.error_occurred": "§7An error occurred while executing the command. Please contact the server operator or the plugin developer.",
+
+
+  "command.track.success": "§aSuccess",
+  "command.track.player_not_online": "§7This player is not online! §4§l \n /position track <player-name>",
+
+
+  "command.untrack.success": "§aSuccess",
+  "command.untrack.player_not_online": "§7This player is not online! §4§l \n /position track <player-name>",
+
+
+  "command.waypoint.not_enough_arguments": "§7Please enter something! §4§l \n /position waypoint <save/remove/get>",
+
+  "command.waypoint.save.position_already_saved": "§7This position is already saved. Please enter something else! §4§l \n /position save <name of position>",
+  "command.waypoint.save.position_saved": "§7The position §2§l%position-name% §7was saved successfully.",
+
+  "command.waypoint.remove.position_removed": "§7The position §2§l%position-name% §rwas successfully removed.",
+  "command.waypoint.remove.player_not_found": "§7You have not saved this position yet.",
+  "command.waypoint.remove.position_not_found": "§7This position was not found.",
+
+  "command.waypoint.get.position_not_found": "§7This position was not found.",
+
+
+  "command.help": "§7Coming soon...",
+
+
+  "command.group.group_already_exists": "§7The group '%group%' already exists.",
+  "command.group.create.group_created": "§7The group '%group%' was successfully created.",
+  "command.group.error_saving_group": "§7There was an error saving the group named %group%.",
+  "command.group.group_not_found": "§7The group %group% was not found.",
+  "command.group.invite.player_not_online": "§4This §lplayer§r§4 is not on the server.",
+  "command.group.invite.failed_not_in_group": "§7You cannot invite anyone to a group if you are not in the group yourself.",
+  "command.group.invite.player_already_in_group": "§7This §lplayer§r§c is already in this group.",
+  "command.group.invite.player_already_invited": "§7This §lplayer§r§c has already been invited by you.",
+
+  "group.invite.message.header": "§7You have §l60sec§r§7 to §laccept.",
+  "group.invite.message.click": "§a[Click]",
+  "group.invite.message.hover": "§aClick to accept the invitation.",
+  "group.invite.message.received": "§7You have been invited to the group of §l%player-name% §r§7.",
+
+  "command.group.leave.not_enough_arguments": "§7Please enter something! §4§l \n /position group leave <group-name>",
+  "command.group.leave.not_in_group": "§rYou are not in this group.",
+  "command.group.leave.none_more_in_the_group": "§7Since there is no longer anyone in the group, it was §l§cdeleted",
+  "command.group.leave.player_left_group": "§7The player %player-name% has left the group %group-name%.",
+  "command.group.remove.not_enough_arguments": "§7Please enter something! §4§l \n /position group remove <group-name>",
+  "command.group.remove.success": "§7The group %group% was successfully deleted by %group-name%.",
+  "command.group.accept.not_enough_arguments": "§7Please enter something! §4§l \n /position group accept <player>",
+  "command.group.accept.player_not_online": "§4This §lplayer§r§4 has not invited you to any group.",
+  "command.group.accept.no_invitation_from_player": "§7This player did not invite you.",
+  "command.group.accept.already_in_group": "§7You are already in this group!",
+  "command.group.accept.joined_the_group": "§aYou joined the group of §l§a %player-name%§r§a.",
+  "command.group.accept.success": "§7The player %player-name% has joined the group %group-name%",
+
+
+  "command.reload.reload_success": "Successfully reloaded!",
+
+  "tracking.player_left_game": "The player %player-name% has left the game!"
+}

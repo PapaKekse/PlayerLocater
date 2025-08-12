@@ -10,42 +10,5 @@
 # |                                                                                              | #
 # +----------------------------------------------------------------------------------------------+ #
 
-
-#-----Get-----#
-#Deafault is true
-#The getter can get position's from Players
-position.get: true
-
-#-----Save-----#
-#Deafault is true
-#The Saver can save position's from Players
-position.save: true
-#The maximum positions that each player can save
-#? is infinitiv
-position.save.maximum: '?'
-
-#-----Share-----#
-#If enabeld Player's can share there position's in group or public (you can disable Group or Public shares)
-position.share: true
-#Players can share there position in groups
-position.share.group: true
-#Players cab shere there position public on the Server
-position.share.public: true
-#Players can share ther position private (The Position is next to the public position or group position)
-position.share.private: true
-
-#-----Track-----#
-#The Traker can request position's every 5sec from Players
-position.track: true
-#The time between updating the position [in seconds]
-position.track.time: 10
-
-#-----Group's-----#
-#Recommended for servers with more than 10 players
-#Groups are for sharing positions with friends or chatting in groups
-position.group: true
-#Maximum number of groups! Attention! You can "only" create up to 14,776,336 groups
-position.group.max: 14776336
-
-#Type in the name of the language of the language file you'd like to use. Eg. 'lang_de'
+#Type in the name of the language of the language file you'd like to use. E.g. 'lang_de' (Supported: 'lang_de' and 'lang_en')
 language: 'lang_de'

@@ -1,5 +1,6 @@
 package org.playerlocater;
 
+import com.tchristofferson.configupdater.ConfigUpdater;
 import dev.jorel.commandapi.CommandAPI;
 import dev.jorel.commandapi.CommandAPIBukkitConfig;
 import net.kyori.adventure.bossbar.BossBar;
@@ -18,7 +19,10 @@ import org.playerlocater.position.PositionManager;
 import org.playerlocater.track.TrackerScheduler;
 import org.playerlocater.track.TrackingListener;
 import org.playerlocater.track.TrackingManager;
-import org.playerlocater.utils.*;
+
+import java.io.File;
+import java.io.IOException;
+import java.util.Collections;
 
 public final class Main extends JavaPlugin implements TabCompleter {
 
@@ -67,8 +71,17 @@ public final class Main extends JavaPlugin implements TabCompleter {
 
         saveDefaultConfig();
 
-        saveResource("lang/lang_de.yml", false);
-        saveResource("lang/lang_en.yml", false);
+
+        saveResource("lang/lang_de.json", false);
+        saveResource("lang/lang_en.json", false);
+
+        File configFile = new File(getDataFolder(), "config.yml");
+
+        try {
+            ConfigUpdater.update(this, "config.yml", configFile, Collections.emptyList());
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
 
         languageManager = new LanguageManager();
         new PositionCommand();
