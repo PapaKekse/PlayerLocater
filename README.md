@@ -1,33 +1,87 @@
 # PlayerLocater
-It's a plugin that was developed as a hobby project. At first it was only for learning purposes, but maybe it has a use case?
+It's a plugin that is developed as a hobby project. 
+It offers the functions:
+- Save Waypoints
+- Share waypoint in chat (private, only for you)
+- Share waypoint in chat (Public, visible to members of your selected group)
+- Track the position of players and see the position every 5 seconds in the Bossbar.
 
-_**⚠️Some of the existing functions are not useful. Like the group command.⚠️**_
+The main command is _**/position**_ or _**/pos**_
 
 ## What can I do with it?
 ### Track Command 
+
 ```
-/pos track <player>
-/pos untrack <player>
+/position track <player>
+```
+```
+/position untrack <player>
 ```
 
 ![A player executes the /pos track <player> command. A BossBar then appears, showing the position of the player to be tracked. The boss bar updates every 5 seconds. Then the player executes the /pos untrack <player> command and the boss bar with the position disappears again](https://i.imgur.com/Vqg0B9w.gif)
 ### WayPoint Command
+
+
 ```
-/pos waypoint save <name>
-/pos waypoint remove <name>
+/position waypoint save <name>
 ```
+```
+/position waypoint remove <name>
+```
+```
+/position waypoint get <name>
+```
+
+
 **Positions are saved in the "positions.json" file**
-![The player executes the /pos waypoint save <name> command. After executing the command, a message appears stating that the position has been successfully saved. When the /pos waypoint remove <name> command is executed, the position is deleted again and another success message appears](https://i.imgur.com/gjixfSH.gif)
+![The player executes the /pos waypoint save <name> command. After executing the command, a message appears stating that the position has been successfully saved. When the /pos waypoint remove <name> command is executed, the position is deleted again and another success message appears. The player also executes the /pos waypoint get <name> command, whereupon the position is shared in the chat](https://i.imgur.com/0pFqJkr.gif)
 ### Position in Tab
 ![When the player moves, you can see that the current position is always displayed in the tab bar.](https://i.imgur.com/m8QMZRj.gif)
 
+### Group Command
+Groups are an important issue when playing on the server with several people. They allow you to share positions in groups so that you always have the target in mind!
+
+
+```
+/position group create <name>
+```
+To create a group, use this command!
+```
+/position group invite <name> <player>
+```
+To invite a player, use the **/position group invite** command. You must use the arguments "name" and "player" with the corresponding attributes. E.g. /position group invite group PapaKekse
+```
+/position group leave <name>
+```
+The command is used to leave a group
+
+```
+/position group remove <name>
+```
+The command is used to delete a group
+
+```
+/position group accept <player>
+```
+This command is used to accept an invitation sent with the invite command
+
+![The player executes the above commands](https://i.imgur.com/FZFuQJs.gif)
+
+### Share Command
+The command is used to divide a position in a group. Everyone in the group will then see the position in the chat
+```
+/position share <name> <group>
+```
+![The player executes the share command, sharing the position for all players in the group in the chat](https://i.imgur.com/S23UVgH.gif)
+![A position in the chat](https://i.imgur.com/4OdIzr4.png)
+
 ## Multiple Language:
-Aviable:
+Available:
 - English (lang_en)
 - German (lang_de)
 
 **You can change the language in the config.yml File**
 
+After you have changed the language, you can reload the language data with the **/position reload** command.
  
-> To add your own language, you can create a file in the "language" folder of the plugin folder (PlayerLocater) and set the language in the config.yml file to the filename without the ".yml" extension.
-> 
+> To add your own language, you can create a file in the "language" folder of the plugin folder (PlayerLocater) and set the language in the config.yml file to the filename without the ".json" extension.
