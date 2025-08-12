@@ -55,6 +55,12 @@ public class PositionManager {
     }
 
     public Location getPosition(Player player, String positionName) throws IOException, PlayerNotFoundException, PositionNotFoundException {
+        if (!getPositions(player).containsKey(positionName)) throw new PositionNotFoundException("This position does not exist in the \"positions.json\" file.");
+        SimpleLocation simpleLocation = getPositions(player).get(positionName);
+        return simpleLocation.toLocation();
+    }
+
+    public Map<String, SimpleLocation> getPositions(Player player) throws IOException, PlayerNotFoundException {
         Map<UUID, Map<String, SimpleLocation>> positions;
 
         Type mapToken = new TypeToken<Map<UUID, Map<String, SimpleLocation>>>() {}.getType();
@@ -65,10 +71,8 @@ public class PositionManager {
         }
 
         if (positions == null || !positions.containsKey(player.getUniqueId())) throw new PlayerNotFoundException("The player does not exist in the \"positions.json\" file.");
-        if (!positions.get(player.getUniqueId()).containsKey(positionName)) throw new PositionNotFoundException("This position does not exist in the \"positions.json\" file.");
 
-        SimpleLocation simpleLocation = positions.get(player.getUniqueId()).get(positionName);
-        return simpleLocation.toLocation();
+        return positions.get(player.getUniqueId());
     }
 
     public boolean removePosition(Player player, String positionName) throws IOException, PlayerNotFoundException, PositionNotFoundException {

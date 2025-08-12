@@ -13,11 +13,13 @@ command.untrack.player_not_online: "§7Dieser Spieler ist nicht online! §4§l \
 #Waypoint Command
 command.waypoint.not_enough_arguments: "§7Bitte gebe etwas ein! §4§l \n /position waypoint <save/remove/get>"
 command.waypoint.save.position_already_saved: "§7Diese Position ist schon abgespeichert. Bitte gebe etwas anderes ein! §4§l \n /position save <Name der position>"
-command.waypoint.save.position_saved: "§7Die Position §2§l %position-name% §7wurde erfolgreich abgespeichert."
-command.waypoint.remove.position_removed: "§7Die Position §2§l%position-name% wurde erfolgreich gelöscht."
+command.waypoint.save.position_saved: "§7Die Position §2§l%position-name% §7wurde erfolgreich abgespeichert."
 
+command.waypoint.remove.position_removed: "§7Die Position §2§l%position-name% §rwurde erfolgreich gelöscht."
 command.waypoint.remove.player_not_found: "§7Du hast diese Position noch nicht gespeichert."
 command.waypoint.remove.position_not_found: "§7Diese Position wurde nicht gefunden."
+
+command.waypoint.get.position_not_found: "§7Diese Position wurde nicht gefunden."
 
 #Settings Command
 command.settings.not_enough_arguments: "§7Bitte gebe etwas ein! §4§l \n /position settings <actionbar/color/...>"
@@ -49,14 +51,17 @@ group.invite.message.hover: "§aKlicke um die Einladung anzunehmen."
 group.invite.message.received: "§7Du wurdest zur Gruppe von §l%player-name% §r§7eingeladen."
 
 command.group.leave.not_enough_arguments: "§7Bitte gebe etwas ein! §4§l \n /position group leave <Gruppen-Name>"
-command.group.leave.not_in_group: "§rDu bist nicht in dieser Gruppe."
+command.group.leave.not_in_group: "§7Du bist nicht in dieser Gruppe."
+command.group.leave.none_more_in_the_group: "§7Da nun keiner mehr in der Gruppe ist, wurde sie §l§cgelöscht"
+command.group.leave.player_left_group: "§7Der Spieler %player-name% hat die Gruppe %group-name% verlassen."
 command.group.remove.not_enough_arguments: "§7Bitte gebe etwas ein! §4§l \n /position group remove <Gruppen-Name>"
-command.group.remove.success: "§7Die Gruppe %group% wurde erfolgreich gelöscht."
+command.group.remove.success: "§7Die Gruppe %group% wurde erfolgreich von %player-name% gelöscht."
 command.group.accept.not_enough_arguments: "§7Bitte gebe etwas ein! §4§l \n /position group accept <Player>"
 command.group.accept.player_not_online: "§4Dieser §lSpieler§r§4 hat dich zu keiner Gruppe eingeladen."
 command.group.accept.no_invitation_from_player: "§7Dieser Spieler hat dich nicht eingeladen."
 command.group.accept.already_in_group: "§7Du bist bereits in dieser Gruppe!"
 command.group.accept.joined_the_group: "§aDu bist der Gruppe von §l§a %player-name% §r§abeigetreten."
+command.group.accept.success: "§7Der Spieler %player-name% ist der Gruppe %group-name% beigetreten"
 
 #Reload Command
 command.reload.reload_success: "Erfolgreich neugeladen!"

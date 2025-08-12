@@ -1,13 +1,16 @@
 package org.playerlocater.commands;
 
 import dev.jorel.commandapi.CommandAPICommand;
+import dev.jorel.commandapi.arguments.ArgumentSuggestions;
 import dev.jorel.commandapi.arguments.PlayerArgument;
 import dev.jorel.commandapi.arguments.StringArgument;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.md_5.bungee.api.chat.ClickEvent;
 import net.md_5.bungee.api.chat.HoverEvent;
 import net.md_5.bungee.api.chat.TextComponent;
 import net.md_5.bungee.api.chat.hover.content.Text;
-import org.bukkit.ChatColor;
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.playerlocater.Main;
 import org.playerlocater.groups.GroupManager;
@@ -17,13 +20,17 @@ import org.playerlocater.groups.exceptions.GroupNotFoundException;
 import org.playerlocater.language.LanguageManager;
 
 import java.io.IOException;
+import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 public class GroupCommand {
     public static CommandAPICommand getCommand() {
         Main main = Main.getInstance();
         GroupManager groupManager = main.getGroupManager();
         LanguageManager languageManager = main.getLanguageManager();
+        MiniMessage miniMessage = MiniMessage.miniMessage();
+        Component prefix = main.getPrefix();
 
         return new CommandAPICommand("group")
                 .withSubcommand(
@@ -34,48 +41,51 @@ public class GroupCommand {
                                     try {
                                         groupManager.addGroup(groupName);
                                         groupManager.addPlayer(groupName, sender);
-                                        sender.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.group.create.group_created").replace("%group%", groupName));
+                                        sender.sendMessage(prefix.append(Component.text(languageManager.getMessage("command.group.create.group_created").replace("%group%", groupName))));
                                     } catch (DuplicateGroupException e) {
-                                        sender.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.group.group_already_exists").replace("%group%", groupName));
+                                        sender.sendMessage(prefix.append(Component.text(languageManager.getMessage("command.group.group_already_exists").replace("%group%", groupName))));
                                     } catch (IOException e) {
-                                        sender.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.group.error_saving_group").replace("%group%", groupName));
+                                        sender.sendMessage(prefix.append(Component.text(languageManager.getMessage("command.group.error_saving_group").replace("%group%", groupName))));
                                     } catch (GroupNotFoundException e) {
-                                        sender.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.group.group_not_found").replace("%group%", groupName));
+                                        sender.sendMessage(prefix.append(Component.text(languageManager.getMessage("command.group.group_not_found").replace("%group%", groupName))));
                                     }
                                 })
                 )
                 .withSubcommand(
                         new CommandAPICommand("invite")
-                                .withArguments(new StringArgument("group"))
+                                .withArguments(new StringArgument("group").replaceSuggestions(ArgumentSuggestions.strings((info) -> {
+                                    Player sender = (Player) info.sender();
+                                    return groupManager.getPlayerGroups(sender).toArray(new String[0]);
+                                })))
                                 .withArguments(new PlayerArgument("player"))
                                 .executesPlayer((sender, args) -> {
                                     Player target = (Player) args.get("player");
                                     String groupName = (String) args.get("group");
 
                                     if (target == null || !target.isOnline()) {
-                                        sender.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.group.invite.player_not_online"));
+                                        sender.sendMessage(prefix.append(Component.text(languageManager.getMessage("command.group.invite.player_not_online"))));
                                         return;
                                     }
 
                                     try {
                                         if (!groupManager.getPlayers(groupName).contains(sender.getUniqueId())) {
-                                            sender.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.group.invite.failed_not_in_group"));
+                                            sender.sendMessage(prefix.append(Component.text(languageManager.getMessage("command.group.invite.failed_not_in_group"))));
                                             return;
                                         }
 
                                         if (groupManager.getPlayers(groupName).contains(target.getUniqueId())) {
-                                            sender.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.group.invite.player_already_in_group"));
+                                            sender.sendMessage(prefix.append(Component.text(languageManager.getMessage("command.group.invite.player_already_in_group"))));
                                             return;
                                         }
                                     } catch (GroupNotFoundException e) {
-                                        sender.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("group_not_found").replace("%group%", groupName));
+                                        sender.sendMessage(prefix.append(Component.text(languageManager.getMessage("command.group.group_not_found").replace("%group%", groupName))));
                                         return;
                                     }
 
                                     Invite invite = new Invite(sender, target);
 
                                     if (groupManager.getInvites().asMap().containsKey(invite.toString())) {
-                                        sender.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.group.invite.player_already_invited"));
+                                        sender.sendMessage(prefix.append(Component.text(languageManager.getMessage("command.group.invite.player_already_invited"))));
                                         return;
                                     }
 
@@ -87,43 +97,60 @@ public class GroupCommand {
 
                                     groupManager.addInvite(invite, groupName);
 
-                                    target.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("group.invite.message.received").replace("%player-name%", sender.getName()));
+                                    target.sendMessage(prefix.append(Component.text(languageManager.getMessage("group.invite.message.received").replace("%player-name%", sender.getName()))));
                                     target.spigot().sendMessage(inviteMessage);
                                 })
                 )
                 .withSubcommand(
                         new CommandAPICommand("leave")
-                                .withArguments(new StringArgument("group"))
+                                .withArguments(new StringArgument("group").replaceSuggestions(ArgumentSuggestions.strings((info) -> {
+                                    Player sender = (Player) info.sender();
+                                    return groupManager.getPlayerGroups(sender).toArray(new String[0]);
+                                })))
                                 .executesPlayer((sender, args) -> {
                                     String groupName = (String) args.get("group");
 
                                     try {
                                         //Check if the group exists, when not the GroupNotFoundException is thrown in "getPlayers"
                                         if (!groupManager.getPlayers(groupName).contains(sender.getUniqueId())) {
-                                            sender.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.group.leave.not_in_group"));
+                                            sender.sendMessage(prefix.append(Component.text(languageManager.getMessage("command.group.leave.not_in_group"))));
                                             return;
                                         }
                                         groupManager.removePlayer(groupName, sender);
+                                        if (groupManager.getPlayers(groupName).isEmpty()) {
+                                            sender.sendMessage(prefix.append(Component.text(languageManager.getMessage("command.group.leave.none_more_in_the_group"))));
+                                            return;
+                                        }
+
+                                        groupManager.getPlayers(groupName).forEach(uuid -> {
+                                            Bukkit.getPlayer(uuid).sendMessage(prefix.append(Component.text(languageManager.getMessage("command.group.leave.player_left_group").replace("%player-name%", sender.getName()).replace("%group-name%", groupName))));
+                                        });
                                     } catch (GroupNotFoundException e) {
-                                        sender.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.group.group_not_found").replace("%group%", groupName));
+                                        sender.sendMessage(prefix.append(Component.text(languageManager.getMessage("command.group.group_not_found").replace("%group%", groupName))));
                                     } catch (IOException e) {
-                                        sender.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("error_saving_group").replace("%group%", groupName));
+                                        sender.sendMessage(prefix.append(Component.text(languageManager.getMessage("command.group.error_saving_group").replace("%group%", groupName))));
                                     }
                                 })
                 )
                 .withSubcommand(
                         new CommandAPICommand("remove")
-                                .withArguments(new StringArgument("group"))
+                                .withArguments(new StringArgument("group").replaceSuggestions(ArgumentSuggestions.strings((info) -> {
+                                    Player sender = (Player) info.sender();
+                                    return groupManager.getPlayerGroups(sender).toArray(new String[0]);
+                                })))
                                 .executesPlayer((sender, args) -> {
                                     String groupName = (String) args.get("group");
 
                                     try {
+                                        List<UUID> players = groupManager.getPlayers(groupName);
                                         groupManager.removeGroup(groupName);
-                                        sender.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.group.remove.success").replace("%group%", groupName));
+                                        players.forEach(uuid -> {
+                                            Bukkit.getPlayer(uuid).sendMessage(prefix.append(Component.text(languageManager.getMessage("command.group.remove.success").replace("%group%", groupName).replace("%player-name%", sender.getName()))));
+                                        });
                                     } catch (GroupNotFoundException e) {
-                                        sender.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("group_not_found").replace("%group%", groupName));
+                                        sender.sendMessage(prefix.append(Component.text(languageManager.getMessage("command.group.group_not_found").replace("%group%", groupName))));
                                     } catch (IOException e) {
-                                        sender.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("error_saving_group").replace("%group%", groupName));
+                                        sender.sendMessage(prefix.append(Component.text(languageManager.getMessage("command.group.error_saving_group").replace("%group%", groupName))));
                                     }
                                 })
                 )
@@ -136,35 +163,40 @@ public class GroupCommand {
                                     Player target = (Player) args.get("player");
 
                                     if (target == null) {
-                                        sender.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.group.accept.player_not_online"));
+                                        sender.sendMessage(prefix.append(Component.text(languageManager.getMessage("command.group.accept.player_not_online"))));
                                         return;
                                     }
 
                                     Invite invite = new Invite(target, sender);
 
                                     if (!invites.containsKey(invite)) {
-                                        sender.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.group.accept.no_invitation_from_player"));
+                                        sender.sendMessage(prefix.append(Component.text(languageManager.getMessage("command.group.accept.no_invitation_from_player"))));
                                         return;
                                     }
 
-                                    String name = invites.get(invite);
+                                    String groupName = invites.get(invite);
 
                                     try {
-                                        if (groupManager.getPlayers(name).contains(sender.getUniqueId())) {
-                                            sender.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.group.accept.already_in_group:"));
+                                        if (groupManager.getPlayers(groupName).contains(sender.getUniqueId())) {
+                                            sender.sendMessage(prefix.append(Component.text(languageManager.getMessage("command.group.accept.already_in_group:"))));
                                             return;
                                         }
 
-                                        groupManager.addPlayer(name, sender);
+                                        groupManager.addPlayer(groupName, sender);
+
+                                        groupManager.getPlayers(groupName).forEach(uuid -> {
+                                            if (sender.getPlayer().getUniqueId().equals(uuid)) return;
+                                            Bukkit.getPlayer(uuid).sendMessage(prefix.append(Component.text(languageManager.getMessage("command.group.accept.success").replace("%player-name%", sender.getName()).replace("%group-name%", groupName))));
+                                        });
                                     } catch (GroupNotFoundException e) {
-                                        sender.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("group_not_found").replace("%group%", name));
+                                        sender.sendMessage(prefix.append(Component.text(languageManager.getMessage("command.group.group_not_found").replace("%group%", groupName))));
                                         return;
                                     } catch (IOException e) {
-                                        sender.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("error_saving_group").replace("%group%", name));
+                                        sender.sendMessage(prefix.append(Component.text(languageManager.getMessage("command.group.error_saving_group").replace("%group%", groupName))));
                                         return;
                                     }
 
-                                    sender.sendMessage(main.PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + languageManager.getMessage("command.group.accept.joined_the_group").replace("%player-name%", target.getName()));
+                                    sender.sendMessage(prefix.append(Component.text(languageManager.getMessage("command.group.accept.joined_the_group").replace("%player-name%", target.getName()))));
                                     invites.remove(invite.toString());
                                 })
                 )

@@ -13,6 +13,7 @@ public class PositionCommand {
                 .withSubcommand(GroupCommand.getCommand()) //Group Command
                 .withSubcommand(TrackCommand.getCommand())
                 .withSubcommand(UntrackCommand.getCommand())
+                .withSubcommand(ShareCommand.getCommand())
                 .register(Main.getInstance());
     }
 }

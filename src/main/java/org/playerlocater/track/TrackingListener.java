@@ -1,6 +1,7 @@
 package org.playerlocater.track;
 
 import net.kyori.adventure.bossbar.BossBar;
+import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
@@ -25,7 +26,8 @@ public class TrackingListener implements Listener {
                 trackingManager.getViewers(bossBarTracked).forEach(uuid1 -> {
                     Player p = Bukkit.getPlayer(uuid1);
                     bossBarTracked.removeViewer(p);
-                    p.sendMessage(Main.getInstance().PLAYERLOCATER_PREFIX + ChatColor.DARK_GRAY + " ◘ " + Main.getInstance().getLanguageManager().getMessage("tracking.player_left_game").replace("%player-name%", e.getPlayer().getName()));
+                    Component prefix = Main.getInstance().getPrefix();
+                    p.sendMessage(prefix.append(Component.text(Main.getInstance().getLanguageManager().getMessage("tracking.player_left_game").replace("%player-name%", e.getPlayer().getName()))));
                 });
             });
 

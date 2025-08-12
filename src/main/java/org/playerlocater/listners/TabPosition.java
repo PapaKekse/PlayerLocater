@@ -19,8 +19,8 @@ public class TabPosition implements Listener {
     @EventHandler (priority = EventPriority.HIGHEST)
     public void onPlayerMove(PlayerMoveEvent event) {
         Player p = event.getPlayer();
-        ChatColor color = main.Color.get(p.getUniqueId());
         Location location = p.getLocation();
+        ChatColor color = ChatColor.WHITE;
 
         double X1 = location.getX();
         double Y1 = location.getY();

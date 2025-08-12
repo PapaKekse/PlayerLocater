@@ -92,13 +92,14 @@ public class GroupManager {
        saveGroupJsonFile();
     }
 
-    public String getPlayerGroup(Player player) {
+    public List<String> getPlayerGroups(Player player) {
+        List<String> playerGroups = new ArrayList<>();
         for (Map.Entry<String, List<UUID>> entry : groups.entrySet()) {
             if (entry.getValue().contains(player.getUniqueId())) {
-               return entry.getKey();
+               playerGroups.add(entry.getKey());
             }
         }
-        return null;
+        return playerGroups;
     }
 
     private void saveGroupJsonFile() throws IOException {

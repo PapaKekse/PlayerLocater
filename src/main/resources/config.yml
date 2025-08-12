@@ -8,21 +8,6 @@
 # |                      |_|      |_|  \___/   \___|  \__,_|  \__|  \___| |_|                    | #
 # |                                                                                              | #
 # |                                                                                              | #
-# |                                                                                              | #
-# |                                                                                              | #
-# |                                                                                              | #
-# |                                                                                              | #
-# |                                                                                              | #
-# |                                                                                              | #
-# |  Website:     https://cofem.de/projekte/plocater/                                            | #
-# |  DISCORD:     https://discord.gg/luckperms                                                   | #
-# |  BUG REPORTS: https://github.com/lucko/LuckPerms/issues                                      | #
-# |                                                                                              | #
-# |  Each option in this file is documented and explained here:                                  | #
-# |   ==>  https://luckperms.net/wiki/Configuration                                              | #
-# |                                                                                              | #
-# |  New options are not added to this file automatically. Default values are used if an         | #
-# |  option cannot be found. The latest config versions can be obtained at the link above.       | #
 # +----------------------------------------------------------------------------------------------+ #
 
 
