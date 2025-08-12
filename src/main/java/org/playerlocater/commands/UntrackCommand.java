@@ -22,7 +22,7 @@ public class UntrackCommand {
                     }
 
                     main.getTrackingManager().untrackPlayer(sender, target);
-                    sender.sendMessage(prefix.append(Component.text(Main.getInstance().getLanguageManager().getMessage("command.untrack.success"))));
+                    sender.sendMessage(prefix.append(Component.text(Main.getInstance().getLanguageManager().getMessage("command.untrack.success").replace("%player-name%", target.getName()))));
                 });
     }
 }

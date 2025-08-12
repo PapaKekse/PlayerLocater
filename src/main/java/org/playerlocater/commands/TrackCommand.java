@@ -22,7 +22,7 @@ public class TrackCommand {
                         }
 
                         main.getTrackingManager().trackPlayer(sender, target);
-                        sender.sendMessage(prefix.append(Component.text(Main.getInstance().getLanguageManager().getMessage("command.track.success"))));
+                        sender.sendMessage(prefix.append(Component.text(Main.getInstance().getLanguageManager().getMessage("command.track.success").replace("%player-name%", target.getName()))));
                 });
     }
 }

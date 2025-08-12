@@ -119,6 +119,7 @@ public class GroupCommand {
                                         groupManager.removePlayer(groupName, sender);
                                         if (groupManager.getPlayers(groupName).isEmpty()) {
                                             sender.sendMessage(prefix.append(Component.text(languageManager.getMessage("command.group.leave.none_more_in_the_group"))));
+                                            groupManager.removeGroup(groupName);
                                             return;
                                         }
 
@@ -142,6 +143,11 @@ public class GroupCommand {
                                     String groupName = (String) args.get("group");
 
                                     try {
+                                        if (!groupManager.getPlayers(groupName).contains(sender.getPlayer().getUniqueId())) {
+                                            sender.sendMessage(prefix.append(Component.text(languageManager.getMessage("command.group.remove.not_in_group"))));
+                                            return;
+                                        }
+
                                         List<UUID> players = groupManager.getPlayers(groupName);
                                         groupManager.removeGroup(groupName);
                                         players.forEach(uuid -> {
