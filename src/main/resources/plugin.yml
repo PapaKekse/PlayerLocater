@@ -3,5 +3,4 @@ version: '${project.version}'
 main: org.playerlocater.Main
 api-version: 1.21.4
 author: PapaKekse
-website: https://www.papakekse.de
-description: Plugin alles rum um Positionen.
+description: This plugin brings order to the chaos of positions
