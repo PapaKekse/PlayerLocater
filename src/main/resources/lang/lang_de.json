@@ -45,6 +45,7 @@
   "command.group.accept.success": "§7Der Spieler §a§l%player-name% §r§7ist der Gruppe §c§l%group-name% §r§7beigetreten.",
 
   "command.reload.reload_success": "§aErfolgreich §r§7neu geladen!",
+  "command.reload.reload_fail": "§cFehler beim erneuten Laden der Sprachdatei. Datei auf alte Sprache zurückgesetzt: §l%language-name%.",
 
   "tracking.player_left_game": "§7Der Spieler §c§l%player-name% §r§7hat das Spiel verlassen!"
 }

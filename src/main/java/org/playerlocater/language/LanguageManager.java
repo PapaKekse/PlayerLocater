@@ -15,29 +15,29 @@ public class LanguageManager {
     private Main main;
     private JsonObject jsonConfig;
     private Gson gson;
+    private File file;
 
     public LanguageManager() {
         main = Main.getInstance();
         gson = new Gson();
-
-        loadLanguageFile();
     }
 
-    private void loadLanguageFile() {
-        File file = new File(main.getDataFolder() + "/lang", main.getConfig().getString("language") + ".json");
+    public boolean loadLanguageFile() {
+        file = new File(main.getDataFolder() + "/lang", main.getConfig().getString("language") + ".json");
         if (file.exists()) {
             try (FileReader reader = new FileReader(file)) {
                 jsonConfig = gson.fromJson(reader, JsonObject.class);
                 if (jsonConfig == null) {
                     throw new JsonParseException("Language File is null");
                 }
+                return true;
             } catch (IOException | JsonParseException e) {
                 Bukkit.getLogger().warning("Error loading language JSON file: " + e.getMessage());
-                disablePlugin();
+                return false;
             }
         } else {
             Bukkit.getLogger().warning("Couldn't start as an invalid language file was selected in config.yml");
-            disablePlugin();
+            return false;
         }
     }
 
@@ -49,12 +49,11 @@ public class LanguageManager {
         }
     }
 
-    public void reloadLanguage() {
-        loadLanguageFile();
+    public Boolean reloadLanguage() {
+        return loadLanguageFile();
     }
 
-    private void disablePlugin() {
-        Bukkit.getPluginManager().disablePlugin(main);
-        Bukkit.getLogger().info("PlayerLocater has been disabled.");
+    public File getActualLanguageFile() {
+        return file;
     }
 }

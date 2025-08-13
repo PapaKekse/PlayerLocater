@@ -14,6 +14,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 import org.playerlocater.commands.PositionCommand;
 import org.playerlocater.groups.GroupManager;
 import org.playerlocater.language.LanguageManager;
+import org.playerlocater.language.onJoinLanguageError;
 import org.playerlocater.listners.*;
 import org.playerlocater.position.PositionManager;
 import org.playerlocater.track.TrackerScheduler;
@@ -84,7 +85,14 @@ public final class Main extends JavaPlugin implements TabCompleter {
         }
 
         languageManager = new LanguageManager();
-        new PositionCommand();
+        if (languageManager.loadLanguageFile()) {
+            new PositionCommand();
+        } else {
+            Bukkit.getPluginManager().registerEvents(new onJoinLanguageError(), this);
+            //Bukkit.getOnlinePlayers().forEach(player -> {
+            //    player.kick(Main.getInstance().getPrefix().append(MiniMessage.miniMessage().deserialize("<color:#ff0400>Invalid language file selected.</color>")));
+            //});
+        }
 
         ChatHeadAPI.initialize(this);
 

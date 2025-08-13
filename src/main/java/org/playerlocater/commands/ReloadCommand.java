@@ -7,6 +7,8 @@ import org.bukkit.ChatColor;
 import org.playerlocater.Main;
 import org.playerlocater.language.LanguageManager;
 
+import java.io.File;
+
 public class ReloadCommand {
 
     public static CommandAPICommand getCommand() {
@@ -17,8 +19,15 @@ public class ReloadCommand {
                 .withPermission("position.reload")
                 .executesPlayer((sender, args) -> {
                     main.reloadConfig();
+                    File previousLanguageFile = languageManager.getActualLanguageFile();
+                    if (languageManager.reloadLanguage()) {
+                        sender.sendMessage(main.getPrefix().append(Component.text(languageManager.getMessage("command.reload.reload_success"))));
+                        return;
+                    }
+                    main.getConfig().set("language", previousLanguageFile.getName().replace(".json", ""));
+                    main.saveConfig();
+                    sender.sendMessage(main.getPrefix().append(Component.text(languageManager.getMessage("command.reload.reload_fail").replace("%language-name%", previousLanguageFile.getName()))));
                     languageManager.reloadLanguage();
-                    sender.sendMessage(main.getPrefix().append(Component.text(languageManager.getMessage("command.reload.reload_success"))));
                 });
     }
 
