@@ -91,11 +91,14 @@ public final class Main extends JavaPlugin implements TabCompleter {
         new TrackerScheduler().start();
 
         //Register Events
-        Bukkit.getPluginManager().registerEvents(new TabPosition(this), this);
-        Bukkit.getPluginManager().registerEvents(new TrackingListener(), this);
-
-        for (Player player : Bukkit.getOnlinePlayers()) {
-            player.setPlayerListFooter(" ");
+        if (getConfig().getBoolean("tab-position")) {
+            Bukkit.getPluginManager().registerEvents(new TabPosition(this), this);
+        }
+        if (getConfig().getBoolean("track")) {
+            Bukkit.getPluginManager().registerEvents(new TrackingListener(), this);
+            for (Player player : Bukkit.getOnlinePlayers()) {
+                player.setPlayerListFooter(" ");
+            }
         }
 
 

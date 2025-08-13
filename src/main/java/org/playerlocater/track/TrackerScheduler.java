@@ -8,7 +8,6 @@ import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitScheduler;
 import org.playerlocater.Main;
-import org.playerlocater.utils.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -35,7 +34,7 @@ public class TrackerScheduler {
                     if (trackingBar.progress() >= 1.0) { //If it's time to get the position from the requested Person (the timer is finished)
 
                         Location position = requestedPlayer.getLocation();
-                        String message = PositionMessageTransformer.transformToBar(position, ChatColor.GOLD, ChatColor.WHITE);
+                        String message = transformToBar(position, ChatColor.GOLD, ChatColor.WHITE);
 
                         Component messageComponent = Component.text(message + ChatColor.DARK_GRAY + " - ");
                         Component playerName = Component.text(ChatColor.GRAY + requestedPlayer.getName());
@@ -44,7 +43,7 @@ public class TrackerScheduler {
 
                         trackingBar.progress(0.00f);
                     } else {
-                        float addProgress = (float) ProgressCalc.CalcBossbarProggres(5);
+                        float addProgress = (float) calcBossbarProggres(5);
                         Float progress = trackingBar.progress();
 
                         if (progress < 1.0) {
@@ -61,4 +60,12 @@ public class TrackerScheduler {
         }, 0L, 20L);
     }
 
+    public static String transformToBar(Location location, ChatColor color, ChatColor boldColor) {
+        return (boldColor.toString() + ChatColor.BOLD + "X " + color + location.getBlockX() + " " + boldColor + ChatColor.BOLD + "Y " + color + location.getBlockY() + " " + boldColor + ChatColor.BOLD + "Z " + color +  location.getBlockZ());
+    }
+
+    public static double calcBossbarProggres(int seconds) {
+        Double calc = 1.0 / (seconds - 1);
+        return calc;
+    }
 }
