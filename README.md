@@ -1,5 +1,5 @@
 # PlayerLocater
-It's a plugin that is developed as a hobby project. 
+It's a plugin that is developed as a hobby project.
 It offers the functions:
 - Save Waypoints
 - Share waypoint in chat (private, only for you)
@@ -9,7 +9,7 @@ It offers the functions:
 The main command is _**/position**_ or _**/pos**_
 
 ## What can I do with it?
-### Track Command 
+### Track Command
 
 ```
 /position track <player>
@@ -83,5 +83,36 @@ Available:
 **You can change the language in the config.yml File**
 
 After you have changed the language, you can reload the language data with the **/position reload** command.
- 
+
 > To add your own language, you can create a file in the "language" folder of the plugin folder (PlayerLocater) and set the language in the config.yml file to the filename without the ".json" extension.
+
+## Permissions
+### Track Command
+
+/position **track** <player> - "position.track"
+
+/position **untrack** <player> - "position.untrack"
+
+### Waypoint Command - "position.waypoint"
+
+/position **waypoint** save <name> - "position.waypoint.save"
+
+/position **waypoint** remove <name> - "position.waypoint.remove"
+
+/position **waypoint** get <name> - "position.waypoint.get"
+
+### Group Command - "position.group"
+/position **group** create <name> - "position.group.create"
+
+/position **group** invite <name> <player> - "position.group.invite"
+
+/position **group** leave <name> - "position.group.leave"
+
+/position **group** remove <name> - "position.group.remove"
+
+/position **group** accept <player> - position.group.accept"
+
+### Share Command
+⚠️ Notice: If permission is removed from Group, it is recommended to remove this permission as well
+
+/position **share** <name> <group> - "position.share"
