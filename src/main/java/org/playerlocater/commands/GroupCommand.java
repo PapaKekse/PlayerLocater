@@ -33,9 +33,11 @@ public class GroupCommand {
         Component prefix = main.getPrefix();
 
         return new CommandAPICommand("group")
+                .withPermission("position.group")
                 .withSubcommand(
                         new CommandAPICommand("create")
                                 .withArguments(new StringArgument("group"))
+                                .withPermission("position.group.create")
                                 .executesPlayer((sender, args) -> {
                                     String groupName = (String) args.get("group");
                                     try {
@@ -58,6 +60,7 @@ public class GroupCommand {
                                     return groupManager.getPlayerGroups(sender).toArray(new String[0]);
                                 })))
                                 .withArguments(new PlayerArgument("player"))
+                                .withPermission("position.group.invite")
                                 .executesPlayer((sender, args) -> {
                                     Player target = (Player) args.get("player");
                                     String groupName = (String) args.get("group");
@@ -107,6 +110,7 @@ public class GroupCommand {
                                     Player sender = (Player) info.sender();
                                     return groupManager.getPlayerGroups(sender).toArray(new String[0]);
                                 })))
+                                .withPermission("position.group.leave")
                                 .executesPlayer((sender, args) -> {
                                     String groupName = (String) args.get("group");
 
@@ -139,6 +143,7 @@ public class GroupCommand {
                                     Player sender = (Player) info.sender();
                                     return groupManager.getPlayerGroups(sender).toArray(new String[0]);
                                 })))
+                                .withPermission("position.group.remove")
                                 .executesPlayer((sender, args) -> {
                                     String groupName = (String) args.get("group");
 
@@ -163,6 +168,7 @@ public class GroupCommand {
                 .withSubcommand(
                         new CommandAPICommand("accept")
                                 .withArguments(new PlayerArgument("player"))
+                                .withPermission("position.group.accept")
                                 .executesPlayer((sender, args) -> {
                                     Map<Invite, String> invites = groupManager.getInvites().asMap();
 

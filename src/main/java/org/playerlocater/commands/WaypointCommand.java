@@ -28,9 +28,11 @@ public class WaypointCommand {
         Component prefix = main.getPrefix();
 
         return new CommandAPICommand("waypoint")
+                .withPermission("position.waypoint")
                 .withSubcommand(
                         new CommandAPICommand("save")
                                 .withArguments(new StringArgument("name"))
+                                .withPermission("position.waypoint.save")
                                 .executesPlayer((sender, args) -> {
                                     try {
                                         if (positionManager.newPosition(sender, (String) args.get("name"), sender.getLocation())) sender.sendMessage(prefix.append(Component.text(languageManager.getMessage("command.waypoint.save.position_saved").replace("%position-name%", (String) args.get("name")))));
@@ -53,6 +55,7 @@ public class WaypointCommand {
                                         return new String[0];
                                     }
                                 })))
+                                .withPermission("position.waypoint.remove")
                                 .executesPlayer((sender, args) -> {
                                     try {
                                         if (positionManager.removePosition(sender, (String) args.get("name"))) sender.sendMessage(prefix.append(Component.text(languageManager.getMessage("command.waypoint.remove.position_removed").replace("%position-name%", (String) args.get("name")))));
@@ -77,6 +80,7 @@ public class WaypointCommand {
                                         return new String[0];
                                     }
                                 })))
+                                .withPermission("position.waypoint.get")
                                 .executesPlayer((sender, args) -> {
                                     try {
                                         String name = (String) args.get("name");

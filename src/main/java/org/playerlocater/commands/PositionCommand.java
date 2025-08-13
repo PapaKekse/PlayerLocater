@@ -11,6 +11,7 @@ public class PositionCommand {
 
         CommandAPICommand command = new CommandAPICommand("position")
                 .withAliases("pos")
+                .withPermission("position")
                 .withSubcommand(WaypointCommand.getCommand()) //Waypoint Command
                 .withSubcommand(ReloadCommand.getCommand()); //Reload Command
 

@@ -14,6 +14,7 @@ public class ReloadCommand {
         LanguageManager languageManager = main.getLanguageManager();
 
         return new CommandAPICommand("reload")
+                .withPermission("position.reload")
                 .executesPlayer((sender, args) -> {
                     main.reloadConfig();
                     languageManager.reloadLanguage();

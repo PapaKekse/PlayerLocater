@@ -11,6 +11,7 @@ public class UntrackCommand {
     public static CommandAPICommand getCommand() {
         return new CommandAPICommand("untrack")
                 .withArguments(new PlayerArgument("player"))
+                .withPermission("position.untrack")
                 .executesPlayer((sender, args) -> {
                     Main main = Main.getInstance();
                     Component prefix = main.getPrefix();

@@ -37,6 +37,7 @@ public class ShareCommand {
                     Player sender = (Player) info.sender();
                     return groupManager.getPlayerGroups(sender).toArray(new String[0]);
                 })))
+                .withPermission("position.share")
                 .executesPlayer((sender, args) -> {
                     try {
                         Component component = toChatPosition(positionManager.getPosition(sender, (String) args.get("waypoint-name")), (String) args.get("waypoint-name"), sender.getName());

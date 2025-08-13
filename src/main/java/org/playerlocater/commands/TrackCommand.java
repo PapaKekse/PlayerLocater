@@ -11,6 +11,7 @@ public class TrackCommand {
     public static CommandAPICommand getCommand() {
         return new CommandAPICommand("track")
                 .withArguments(new PlayerArgument("player").setOptional(true))
+                .withPermission("position.track")
                 .executesPlayer((sender, args) -> {
                     Player target = (Player) args.get("player");
                     Main main = Main.getInstance();
