@@ -11,7 +11,7 @@
 # +----------------------------------------------------------------------------------------------+ #
 
 #Type in the name of the language of the language file you'd like to use. E.g. 'lang_de' (Supported: 'lang_de' and 'lang_en')
-language: 'lang_de'
+language: 'lang_en'
 #On true if players should be able to track other players.
 track: true
 #Set to true if there are to be groups. If deactivated, the share command is also deactivated.

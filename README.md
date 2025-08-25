@@ -8,7 +8,7 @@ It offers the functions:
 
 The main command is _**/position**_ or _**/pos**_
 
-## What can I do with it?
+## 👨‍💻Commands
 ### Track Command
 
 ```
@@ -34,6 +34,7 @@ The main command is _**/position**_ or _**/pos**_
 
 
 **Positions are saved in the "positions.json" file**
+
 ![The player executes the /pos waypoint save <name> command. After executing the command, a message appears stating that the position has been successfully saved. When the /pos waypoint remove <name> command is executed, the position is deleted again and another success message appears. The player also executes the /pos waypoint get <name> command, whereupon the position is shared in the chat](https://i.imgur.com/0pFqJkr.gif)
 ### Position in Tab
 ![When the player moves, you can see that the current position is always displayed in the tab bar.](https://i.imgur.com/m8QMZRj.gif)
@@ -75,7 +76,7 @@ The command is used to divide a position in a group. Everyone in the group will 
 ![The player executes the share command, sharing the position for all players in the group in the chat](https://i.imgur.com/S23UVgH.gif)
 ![A position in the chat](https://i.imgur.com/4OdIzr4.png)
 
-## Multiple Language:
+## 🌐Languages:
 Available:
 - English (lang_en)
 - German (lang_de)
@@ -83,6 +84,7 @@ Available:
 **You can change the language in the config.yml File**
 
 After you have changed the language, you can reload the language data with the **/position reload** command.
+If you update the plugin, you will need to delete the language files and restart the server.
 
 > To add your own language, you can create a file in the "language" folder of the plugin folder (PlayerLocater) and set the language in the config.yml file to the filename without the ".json" extension.
 
@@ -116,3 +118,13 @@ After you have changed the language, you can reload the language data with the *
 ⚠️ Notice: If permission is removed from Group, it is recommended to remove this permission as well
 
 /position **share** <name> <group> - "position.share"
+
+### 📊 Metrics
+
+This plugin uses [bStats](https://bstats.org/) to collect anonymous usage data.  
+These statistics help the developer understand how the plugin is used (e.g., server version, player count) and improve future updates.
+
+- All data is collected **anonymously**.
+- You can disable metrics at any time by editing the `/plugins/bStats/config.yml`.
+
+Thank you for helping to improve the plugin! ❤️

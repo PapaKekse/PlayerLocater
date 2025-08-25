@@ -7,6 +7,10 @@ import net.kyori.adventure.bossbar.BossBar;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.minso.chathead.API.ChatHeadAPI;
+import org.bstats.bukkit.Metrics;
+import org.bstats.charts.AdvancedBarChart;
+import org.bstats.charts.SimplePie;
+import org.bstats.charts.SingleLineChart;
 import org.bukkit.Bukkit;
 import org.bukkit.command.TabCompleter;
 import org.bukkit.entity.Player;
@@ -24,6 +28,7 @@ import org.playerlocater.track.TrackingManager;
 import java.io.File;
 import java.io.IOException;
 import java.util.Collections;
+import java.util.concurrent.Callable;
 
 public final class Main extends JavaPlugin implements TabCompleter {
 
@@ -93,6 +98,27 @@ public final class Main extends JavaPlugin implements TabCompleter {
             //    player.kick(Main.getInstance().getPrefix().append(MiniMessage.miniMessage().deserialize("<color:#ff0400>Invalid language file selected.</color>")));
             //});
         }
+
+        int pluginId = 27019;
+        Metrics metrics = new Metrics(this, pluginId);
+        getLogger().info("bStats started.");
+        metrics.addCustomChart(new SimplePie("used_language", () -> {
+            return languageManager.getActualLanguageFile().getName().replace(".json", "");
+        }));
+        metrics.addCustomChart(new SimplePie("feature_track", () -> {
+            return String.valueOf(getConfig().getBoolean("track"));
+        }));
+        metrics.addCustomChart(new SimplePie("feature_groups", () -> {
+            return String.valueOf(getConfig().getBoolean("groups"));
+        }));
+        metrics.addCustomChart(new SimplePie("feature_tab-position", () -> {
+            return String.valueOf(getConfig().getBoolean("tab-position"));
+        }));
+
+        getLogger().info("bStats used_language: " + languageManager.getActualLanguageFile().getName().replace(".json", ""));
+        getLogger().info("bStats feature_track: " + getConfig().getBoolean("track"));
+        getLogger().info("bStats feature_groups: " + getConfig().getBoolean("groups"));
+        getLogger().info("bStats feature_tab-position: " + getConfig().getBoolean("tab-position"));
 
         ChatHeadAPI.initialize(this);
 

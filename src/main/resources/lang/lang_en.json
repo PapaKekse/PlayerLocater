@@ -44,7 +44,7 @@
   "command.group.accept.joined_the_group": "§7You have joined the group of §l§a%player-name%§r§7.",
   "command.group.accept.success": "§7The player §a§l%player-name% §r§7has joined the group %group-name%.",
 
-  "command.reload.reload_success": "§aReloaded successfully§r§7!",
+  "command.reload.reload_success": "§aReloaded successfully§r§7! Please note that the server must be restarted after activating or deactivating functions!",
   "command.reload.reload_fail": "§cError when reloading the language file. File reset to old language: §l%language-name%.",
 
   "tracking.player_left_game": "§7The player §c§l%player-name% §r§7has left the game!"

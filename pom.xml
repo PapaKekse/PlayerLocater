@@ -6,7 +6,7 @@
 
     <groupId>PlayerLocater</groupId>
     <artifactId>PlayerLocater</artifactId>
-    <version>3.2.0</version>
+    <version>3.2.2</version>
     <packaging>jar</packaging>
 
     <name>PlayerLocater</name>
@@ -52,7 +52,6 @@
                 </configuration>
             </plugin>
 
-            <!-- Kopieren/Umbenennen nach PlayerLocater.jar -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-antrun-plugin</artifactId>
@@ -69,6 +68,28 @@
                                       tofile="${project.build.directory}/${project.artifactId}.jar"/>
                             </target>
                         </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-shade-plugin</artifactId>
+                <version>3.6.0</version>
+                <configuration>
+                    <relocations>
+                        <relocation>
+                            <pattern>org.bstats</pattern>
+                            <!-- Replace this with your package! -->
+                            <shadedPattern>org.playerlocater</shadedPattern>
+                        </relocation>
+                    </relocations>
+                </configuration>
+                <executions>
+                    <execution>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>shade</goal>
+                        </goals>
                     </execution>
                 </executions>
             </plugin>
@@ -109,6 +130,12 @@
     </repositories>
 
     <dependencies>
+        <dependency>
+            <groupId>org.bstats</groupId>
+            <artifactId>bstats-bukkit</artifactId>
+            <version>3.0.2</version>
+            <scope>compile</scope>
+        </dependency>
         <dependency>
             <groupId>com.tchristofferson</groupId>
             <artifactId>ConfigUpdater</artifactId>
