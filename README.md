@@ -88,7 +88,7 @@ If you update the plugin, you will need to delete the language files and restart
 
 > To add your own language, you can create a file in the "language" folder of the plugin folder (PlayerLocater) and set the language in the config.yml file to the filename without the ".json" extension.
 
-## Permissions
+## 🔑Permissions
 ### Track Command
 
 /position **track** <player> - "position.track"
