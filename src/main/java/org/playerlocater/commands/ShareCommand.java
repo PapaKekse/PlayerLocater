@@ -11,6 +11,7 @@ import org.bukkit.entity.Player;
 import org.playerlocater.Main;
 import org.playerlocater.groups.GroupManager;
 import org.playerlocater.groups.exceptions.GroupNotFoundException;
+import org.playerlocater.language.LanguageManager;
 import org.playerlocater.position.PositionManager;
 import org.playerlocater.position.exception.PlayerNotFoundException;
 import org.playerlocater.position.exception.PositionNotFoundException;
@@ -19,6 +20,8 @@ import java.io.IOException;
 
 public class ShareCommand {
     public static CommandAPICommand getCommand() {
+        Main main = Main.getInstance();
+        LanguageManager languageManager = main.getLanguageManager();
         PositionManager positionManager = Main.getInstance().getPositionManager();
         GroupManager groupManager = Main.getInstance().getGroupManager();
 
@@ -49,13 +52,13 @@ public class ShareCommand {
 
                         });
                     } catch (GroupNotFoundException e) {
-                        throw new RuntimeException(e);
+                        sender.sendMessage(main.getPrefix().append(Component.text(languageManager.getMessage("command.share.group_not_found"))));
                     } catch (IOException e) {
                         throw new RuntimeException(e);
                     } catch (PlayerNotFoundException e) {
                         throw new RuntimeException(e);
                     } catch (PositionNotFoundException e) {
-                        throw new RuntimeException(e);
+                        sender.sendMessage(main.getPrefix().append(Component.text(languageManager.getMessage("command.share.position_not_found"))));
                     }
                 });
     }

@@ -1,24 +1,17 @@
 {
   "command.deactivated": "§4Dieser Befehl wurde deaktiviert.",
   "command.error_occurred": "§7Bei der Ausführung des Befehls ist ein Fehler aufgetreten. Bitte wende dich an den Serverbetreiber oder den Entwickler des Plugins.",
-
   "command.track.success": "§7Du trackst nun den Spieler §l§a%player-name%.",
   "command.track.player_not_online": "§7Dieser Spieler ist nicht online!",
-
   "command.untrack.success": "§7Du trackst den Spieler §l§a%player-name% §r§7nun nicht mehr!",
   "command.untrack.player_not_online": "§7Dieser Spieler ist nicht online!",
-
   "command.waypoint.save.position_already_saved": "§7Diese Position ist bereits gespeichert. Bitte gebe etwas anderes ein!",
   "command.waypoint.save.position_saved": "§7Die Position §2§l%position-name% §r§7wurde erfolgreich gespeichert.",
-
   "command.waypoint.remove.position_removed": "§7Die Position §2§l%position-name% §r§7wurde erfolgreich gelöscht.",
   "command.waypoint.remove.player_not_found": "§7Du hast diese Position noch nicht gespeichert.",
   "command.waypoint.remove.position_not_found": "§7Diese Position wurde nicht gefunden.",
-
   "command.waypoint.get.position_not_found": "§7Diese Position wurde nicht gefunden.",
-
   "command.help": "§7Demnächst verfügbar...",
-
   "command.group.group_already_exists": "§7Die Gruppe §l'%group%' §r§7existiert bereits.",
   "command.group.create.group_created": "§7Die Gruppe §l'%group%' §r§7wurde erfolgreich erstellt.",
   "command.group.error_saving_group": "§7Beim Speichern der Gruppe mit dem Namen §l%group% §r§7ist ein Fehler aufgetreten.",
@@ -27,12 +20,10 @@
   "command.group.invite.failed_not_in_group": "§7Du kannst niemanden in eine Gruppe einladen, wenn du selbst nicht in der Gruppe bist.",
   "command.group.invite.player_already_in_group": "§7Dieser §lSpieler §r§7ist §c§lbereits §r§7in dieser Gruppe.",
   "command.group.invite.player_already_invited": "§7Dieser §lSpieler §r§7wurde §c§lbereits §r§7von dir eingeladen.",
-
   "group.invite.message.header": "§7Du hast §l60sek §r§7Zeit, um zu akzeptieren. ",
   "group.invite.message.click": "§a[Klick]",
   "group.invite.message.hover": "§aKlicke, um die Einladung anzunehmen.",
   "group.invite.message.received": "§7Du wurdest in die Gruppe von §l%player-name% §r§7eingeladen.",
-
   "command.group.leave.not_in_group": "§7Du bist nicht in dieser Gruppe.",
   "command.group.leave.none_more_in_the_group": "§7Da sich niemand mehr in der Gruppe befindet, wurde sie §l§cgelöscht.",
   "command.group.leave.player_left_group": "§7Der Spieler %player-name% hat die Gruppe %group-name% verlassen.",
@@ -43,9 +34,9 @@
   "command.group.accept.already_in_group": "§7Du bist bereits in dieser Gruppe!",
   "command.group.accept.joined_the_group": "§7Du bist der Gruppe von §l§a%player-name% §r§7beigetreten.",
   "command.group.accept.success": "§7Der Spieler §a§l%player-name% §r§7ist der Gruppe §c§l%group-name% §r§7beigetreten.",
-
   "command.reload.reload_success": "§aErfolgreich §r§7neu geladen! Bitte beachte, dass nach dem Aktivieren oder Deaktivieren von Funktionen der Server neu gestartet werden muss!",
   "command.reload.reload_fail": "§cFehler beim erneuten Laden der Sprachdatei. Datei auf alte Sprache zurückgesetzt: §l%language-name%.",
-
+  "command.share.group_not_found": "§7Diese Gruppe wurde nicht gefunden.",
+  "command.share.position_not_found": "§7Diese Position konnte nicht gefunden werden.",
   "tracking.player_left_game": "§7Der Spieler §c§l%player-name% §r§7hat das Spiel verlassen!"
 }

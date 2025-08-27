@@ -14,10 +14,12 @@ import org.bstats.charts.SingleLineChart;
 import org.bukkit.Bukkit;
 import org.bukkit.command.TabCompleter;
 import org.bukkit.entity.Player;
+import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.playerlocater.commands.PositionCommand;
 import org.playerlocater.groups.GroupManager;
 import org.playerlocater.language.LanguageManager;
+import org.playerlocater.language.LanguageUpdateManager;
 import org.playerlocater.language.onJoinLanguageError;
 import org.playerlocater.listners.*;
 import org.playerlocater.position.PositionManager;
@@ -89,14 +91,32 @@ public final class Main extends JavaPlugin implements TabCompleter {
             e.printStackTrace();
         }
 
+
+        onJoinLanguageError onJoinLanguageErrorListener = new onJoinLanguageError();
+
         languageManager = new LanguageManager();
         if (languageManager.loadLanguageFile()) {
             new PositionCommand();
         } else {
-            Bukkit.getPluginManager().registerEvents(new onJoinLanguageError(), this);
-            //Bukkit.getOnlinePlayers().forEach(player -> {
-            //    player.kick(Main.getInstance().getPrefix().append(MiniMessage.miniMessage().deserialize("<color:#ff0400>Invalid language file selected.</color>")));
-            //});
+            Bukkit.getPluginManager().registerEvents(onJoinLanguageErrorListener, this);
+            Bukkit.getOnlinePlayers().forEach(player -> {
+                player.kick(Main.getInstance().getPrefix().append(MiniMessage.miniMessage().deserialize("<color:#ff0400>Invalid language file selected.</color>")));
+            });
+        }
+
+        getLogger().info("Updating language files, if there was an update...");
+        LanguageUpdateManager languageUpdateManager = new LanguageUpdateManager(this);
+        try {
+            languageUpdateManager.updateLanguage();
+        } catch (IOException e) {
+            getLogger().warning("Error at updating Language Files");
+        }
+
+        getLogger().info("Reloading Language Files...");
+
+        if (languageManager.reloadLanguage()) {
+            PlayerJoinEvent.getHandlerList().unregister(onJoinLanguageErrorListener);
+            new PositionCommand();
         }
 
         int pluginId = 27019;
@@ -134,7 +154,6 @@ public final class Main extends JavaPlugin implements TabCompleter {
                 player.setPlayerListFooter(" ");
             }
         }
-
 
     }
 

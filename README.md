@@ -84,9 +84,41 @@ Available:
 **You can change the language in the config.yml File**
 
 After you have changed the language, you can reload the language data with the **/position reload** command.
-If you update the plugin, you will need to delete the language files and restart the server.
+When you update the plugin, the selected file will automatically update.
 
 > To add your own language, you can create a file in the "language" folder of the plugin folder (PlayerLocater) and set the language in the config.yml file to the filename without the ".json" extension.
+> The first time you start the server with the new language file, the file will automatically have the English translation in it, so you can add your language more easily.
+
+## How to Create a Custom Language File
+
+Follow these steps to create and use your own language file:
+
+### 1. Create a JSON File
+- Make a new file, e.g., `lang_fr.json` (or any name you like).
+- This file will later contain all the texts for your server in your chosen language.
+
+### 2. Select the Language in `config.yml`
+- Open `config.yml` and set the language to the name of your file **without the `.json` extension**.
+- Example:
+```language: lang_fr```
+
+### 3. Start the Server
+
+- On the first start, the file will automatically be filled with the **default English texts**.
+
+### 4. Edit the Language
+
+- Open the JSON file and translate the texts into your preferred language.
+- **Important:** Do not change the structure of the JSON file.
+
+### 5. Reload the Language
+
+* Run the following command on your server to apply the changes:
+
+```
+/position reload
+```
+
 
 ## 🔑Permissions
 ### Track Command
