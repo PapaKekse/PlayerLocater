@@ -47,9 +47,9 @@ public class ShareCommand {
 
                         groupManager.getPlayers((String) args.get("group")).forEach(uuid -> {
                             Player player = Bukkit.getPlayer(uuid);
-
-                            player.sendMessage(component);
-
+                            if (player != null && player.isOnline()) {
+                                player.sendMessage(component);
+                            }
                         });
                     } catch (GroupNotFoundException e) {
                         sender.sendMessage(main.getPrefix().append(Component.text(languageManager.getMessage("command.share.group_not_found"))));
