@@ -3,14 +3,13 @@ package org.playerlocater;
 import com.tchristofferson.configupdater.ConfigUpdater;
 import dev.jorel.commandapi.CommandAPI;
 import dev.jorel.commandapi.CommandAPIBukkitConfig;
+import dev.jorel.commandapi.CommandAPIPaperConfig;
 import net.kyori.adventure.bossbar.BossBar;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.minso.chathead.API.ChatHeadAPI;
 import org.bstats.bukkit.Metrics;
-import org.bstats.charts.AdvancedBarChart;
 import org.bstats.charts.SimplePie;
-import org.bstats.charts.SingleLineChart;
 import org.bukkit.Bukkit;
 import org.bukkit.command.TabCompleter;
 import org.bukkit.entity.Player;
@@ -30,7 +29,6 @@ import org.playerlocater.track.TrackingManager;
 import java.io.File;
 import java.io.IOException;
 import java.util.Collections;
-import java.util.concurrent.Callable;
 
 public final class Main extends JavaPlugin implements TabCompleter {
 
@@ -44,7 +42,7 @@ public final class Main extends JavaPlugin implements TabCompleter {
         positionManager = new PositionManager();
         groupManager = new GroupManager();
 
-        CommandAPI.onLoad(new CommandAPIBukkitConfig(this).silentLogs(true));
+        CommandAPI.onLoad(new CommandAPIPaperConfig(this).silentLogs(true));
     }
 
     public static Main getInstance() {
@@ -163,7 +161,6 @@ public final class Main extends JavaPlugin implements TabCompleter {
 
         trackingManager.getTrackingBarCreator().getBossBarList().forEach(uuid -> {
             BossBar bossBar = trackingManager.getTrackingBarCreator().getBossBar(uuid);
-
 
             trackingManager.getViewers(bossBar).forEach(uuid1 -> {
                 bossBar.removeViewer(Bukkit.getPlayer(uuid1));

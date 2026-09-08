@@ -1,16 +1,15 @@
 package org.playerlocater.commands;
 
 import dev.jorel.commandapi.CommandAPICommand;
-import dev.jorel.commandapi.arguments.PlayerArgument;
+import dev.jorel.commandapi.arguments.EntitySelectorArgument;
 import net.kyori.adventure.text.Component;
-import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 import org.playerlocater.Main;
 
 public class TrackCommand {
     public static CommandAPICommand getCommand() {
         return new CommandAPICommand("track")
-                .withArguments(new PlayerArgument("player").setOptional(true))
+                .withArguments(new EntitySelectorArgument.OnePlayer("player").setOptional(true))
                 .withPermission("position.track")
                 .executesPlayer((sender, args) -> {
                     Player target = (Player) args.get("player");

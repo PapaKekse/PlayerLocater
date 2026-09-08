@@ -2,7 +2,7 @@ package org.playerlocater.commands;
 
 import dev.jorel.commandapi.CommandAPICommand;
 import dev.jorel.commandapi.arguments.ArgumentSuggestions;
-import dev.jorel.commandapi.arguments.PlayerArgument;
+import dev.jorel.commandapi.arguments.EntitySelectorArgument;
 import dev.jorel.commandapi.arguments.StringArgument;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
@@ -59,7 +59,7 @@ public class GroupCommand {
                                     Player sender = (Player) info.sender();
                                     return groupManager.getPlayerGroups(sender).toArray(new String[0]);
                                 })))
-                                .withArguments(new PlayerArgument("player"))
+                                .withArguments(new EntitySelectorArgument.OnePlayer("player"))
                                 .withPermission("position.group.invite")
                                 .executesPlayer((sender, args) -> {
                                     Player target = (Player) args.get("player");
@@ -167,7 +167,7 @@ public class GroupCommand {
                 )
                 .withSubcommand(
                         new CommandAPICommand("accept")
-                                .withArguments(new PlayerArgument("player"))
+                                .withArguments(new EntitySelectorArgument.OnePlayer("player"))
                                 .withPermission("position.group.accept")
                                 .executesPlayer((sender, args) -> {
                                     Map<Invite, String> invites = groupManager.getInvites().asMap();

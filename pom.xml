@@ -6,7 +6,7 @@
 
     <groupId>PlayerLocater</groupId>
     <artifactId>PlayerLocater</artifactId>
-    <version>3.3.1</version>
+    <version>3.4.0</version>
     <packaging>jar</packaging>
 
     <name>PlayerLocater</name>
@@ -143,8 +143,14 @@
         </dependency>
         <dependency>
             <groupId>dev.jorel</groupId>
-            <artifactId>commandapi-bukkit-shade</artifactId>
-            <version>10.1.2</version>
+            <artifactId>commandapi-paper-core</artifactId>
+            <version>12.0.0</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>dev.jorel</groupId>
+            <artifactId>commandapi-paper-shade</artifactId>
+            <version>12.0.0</version>
         </dependency>
         <dependency>
             <groupId>io.papermc.paper</groupId>

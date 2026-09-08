@@ -1,16 +1,15 @@
 package org.playerlocater.commands;
 
 import dev.jorel.commandapi.CommandAPICommand;
-import dev.jorel.commandapi.arguments.PlayerArgument;
+import dev.jorel.commandapi.arguments.EntitySelectorArgument;
 import net.kyori.adventure.text.Component;
-import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 import org.playerlocater.Main;
 
 public class UntrackCommand {
     public static CommandAPICommand getCommand() {
         return new CommandAPICommand("untrack")
-                .withArguments(new PlayerArgument("player"))
+                .withArguments(new EntitySelectorArgument.OnePlayer("player"))
                 .withPermission("position.untrack")
                 .executesPlayer((sender, args) -> {
                     Main main = Main.getInstance();
